@@ -28,7 +28,7 @@ func (a AdapterContext) EnvID() string {
 }
 
 func (a AdapterContext) BuildRunnerWorkDir(baseWorkDir, componentName string) string {
-	return path.Join(baseWorkDir, "ork", a.project, a.envID, componentName)
+	return path.Join(baseWorkDir, ".orkops", a.project, a.envID, componentName)
 }
 
 // NewAdapterContext creates context shared by adapters in one environment run.

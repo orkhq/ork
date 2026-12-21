@@ -125,6 +125,23 @@ func TestSSHHostKeyCallbackUsesKnownHosts(t *testing.T) {
 	}
 }
 
+func TestSSHPrivateKeyExpandsHome(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	if err := os.WriteFile(filepath.Join(home, "test_key"), []byte("invalid key"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	runner := &SSHRunner{}
+	runner.config.Host = "example.com"
+	runner.config.User = "deploy"
+	runner.config.Auth.Method = "key"
+	runner.config.Auth.KeyPath = "~/test_key"
+	// A parse error proves the file was opened without attempting a connection.
+	if err := runner.ValidateAndInitialize(); err == nil || !strings.Contains(err.Error(), "failed to parse private key") {
+		t.Fatalf("expected to read the key under HOME, got %v", err)
+	}
+}
+
 func TestExpandUserPath(t *testing.T) {
 	home, err := os.UserHomeDir()
 	if err != nil {

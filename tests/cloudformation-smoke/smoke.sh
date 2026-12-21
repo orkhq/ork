@@ -26,8 +26,8 @@ cleanup() {
   aws cloudformation delete-stack --stack-name "$STACK_NAME" --region "$REGION" >/dev/null 2>&1
   aws cloudformation wait stack-delete-complete --stack-name "$STACK_NAME" --region "$REGION" >/dev/null 2>&1
   rm -rf "$REPO_ROOT/.ork/cloudformation-smoke/$ENV_ID"
-  rm -rf "$SCRIPT_DIR/.workdir/ork/cloudformation-smoke/$ENV_ID"
-  rmdir "$SCRIPT_DIR/.workdir/ork/cloudformation-smoke" "$SCRIPT_DIR/.workdir/ork" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
+  rm -rf "$SCRIPT_DIR/.workdir/.orkops/cloudformation-smoke/$ENV_ID"
+  rmdir "$SCRIPT_DIR/.workdir/.orkops/cloudformation-smoke" "$SCRIPT_DIR/.workdir/.orkops" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
   rm -rf "$TMP_DIR"
 }
 trap 'rm -rf "$TMP_DIR"' EXIT

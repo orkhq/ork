@@ -12,7 +12,7 @@ REGION="${ORK_S3_STATE_SMOKE_REGION:-${AWS_REGION:-${AWS_DEFAULT_REGION:-us-east
 BUCKET="${ORK_S3_STATE_SMOKE_BUCKET:-}"
 PREFIX="${ORK_S3_STATE_SMOKE_PREFIX:-ork-smoke/state}"
 COMPONENT="tf"
-WORK_DIR="$SCRIPT_DIR/.workdir/ork/s3-state-smoke/$ENV_ID/$COMPONENT"
+WORK_DIR="$SCRIPT_DIR/.workdir/.orkops/s3-state-smoke/$ENV_ID/$COMPONENT"
 STATE_KEY="$PREFIX/s3-state-smoke/$ENV_ID/state.json"
 ARTIFACT_KEY="$PREFIX/s3-state-smoke/$ENV_ID/artifacts/$COMPONENT/terraform.tfstate"
 
@@ -22,8 +22,8 @@ export AWS_DEFAULT_REGION="$REGION"
 cleanup() {
   set +e
   "$ORK_BIN" down --file "$ORK_FILE" --env-id "$ENV_ID" >/dev/null 2>&1
-  rm -rf "$SCRIPT_DIR/.workdir/ork/s3-state-smoke/$ENV_ID"
-  rmdir "$SCRIPT_DIR/.workdir/ork/s3-state-smoke" "$SCRIPT_DIR/.workdir/ork" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
+  rm -rf "$SCRIPT_DIR/.workdir/.orkops/s3-state-smoke/$ENV_ID"
+  rmdir "$SCRIPT_DIR/.workdir/.orkops/s3-state-smoke" "$SCRIPT_DIR/.workdir/.orkops" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
   rm -rf "$TMP_DIR"
 }
 trap cleanup EXIT

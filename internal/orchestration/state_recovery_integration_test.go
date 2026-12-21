@@ -453,7 +453,7 @@ func TestSameEnvironmentInTwoProjects(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if got, want := current.Components[0].WorkDir, filepath.Join(work, "ork", project, id, "setup"); got != want {
+		if got, want := current.Components[0].WorkDir, filepath.Join(work, ".orkops", project, id, "setup"); got != want {
 			t.Fatalf("workdir %q, want %q", got, want)
 		}
 	}

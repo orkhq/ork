@@ -9,15 +9,15 @@ ORK_BIN="$TMP_DIR/ork"
 
 ENV_ID="${ORK_TERRAFORM_SMOKE_ENV:-tf-smoke-one}"
 COMPONENT="tf"
-WORK_DIR="$SCRIPT_DIR/.workdir/ork/terraform-smoke/$ENV_ID/$COMPONENT"
+WORK_DIR="$SCRIPT_DIR/.workdir/.orkops/terraform-smoke/$ENV_ID/$COMPONENT"
 STATE_FILE="$REPO_ROOT/.ork/terraform-smoke/$ENV_ID/state.json"
 
 cleanup() {
   set +e
   "$ORK_BIN" down --file "$ORK_FILE" --env-id "$ENV_ID" >/dev/null 2>&1
   rm -rf "$REPO_ROOT/.ork/terraform-smoke/$ENV_ID"
-  rm -rf "$SCRIPT_DIR/.workdir/ork/terraform-smoke/$ENV_ID"
-  rmdir "$SCRIPT_DIR/.workdir/ork/terraform-smoke" "$SCRIPT_DIR/.workdir/ork" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
+  rm -rf "$SCRIPT_DIR/.workdir/.orkops/terraform-smoke/$ENV_ID"
+  rmdir "$SCRIPT_DIR/.workdir/.orkops/terraform-smoke" "$SCRIPT_DIR/.workdir/.orkops" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
   rm -rf "$TMP_DIR"
 }
 trap cleanup EXIT

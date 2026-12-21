@@ -12,8 +12,8 @@ cleanup() {
   set +e
   "$ORK_BIN" down --file "$ORK_FILE" --env-id "$ENV_ID" >/dev/null 2>&1
   rm -rf "$REPO_ROOT/.ork/script-smoke/$ENV_ID"
-  rm -rf "$SCRIPT_DIR/.workdir/ork/script-smoke/$ENV_ID"
-  rmdir "$SCRIPT_DIR/.workdir/ork/script-smoke" "$SCRIPT_DIR/.workdir/ork" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
+  rm -rf "$SCRIPT_DIR/.workdir/.orkops/script-smoke/$ENV_ID"
+  rmdir "$SCRIPT_DIR/.workdir/.orkops/script-smoke" "$SCRIPT_DIR/.workdir/.orkops" "$SCRIPT_DIR/.workdir" >/dev/null 2>&1
   rm -rf "$TMP_DIR"
 }
 trap cleanup EXIT

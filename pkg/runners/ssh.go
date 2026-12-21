@@ -85,7 +85,11 @@ func (t *SSHRunner) ValidateAndInitialize() error {
 	if t.config.Auth.Method == "password" {
 		auth = append(auth, ssh.Password(t.config.Auth.Password))
 	} else if t.config.Auth.Method == "key" {
-		key, err := os.ReadFile(t.config.Auth.KeyPath)
+		keyPath, err := expandUserPath(t.config.Auth.KeyPath)
+		if err != nil {
+			return fmt.Errorf("failed to resolve private key path: %w", err)
+		}
+		key, err := os.ReadFile(keyPath)
 		if err != nil {
 			return fmt.Errorf("failed to read private key: %w", err)
 		}
