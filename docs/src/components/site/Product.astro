@@ -5,8 +5,31 @@ import AdapterIcon from './AdapterIcon.astro';
 
 const manifest = [
   {
+    name: 'Components', href: '/concepts/components/', title: 'Compose your environment.',
+    text: 'Combine infrastructure, services and scripts in any order your dependencies allow. Pass outputs between components, even when they use different tools or run on different machines.',
+    yaml: `components:
+  build:
+    type: script
+    runner: local
+    source:
+      files:
+        build.sh: ./build.sh
+    outputs:
+      - name: tag
+  api:
+    type: docker-compose
+    runner: local
+    depends_on:
+      - build
+    env:
+      IMAGE_TAG: "\${build.outputs.tag}"
+    source:
+      files:
+        compose.yml: ./api.yml`,
+  },
+  {
     name: 'Runners', href: '/concepts/runners/', title: 'Run components where they belong.',
-    text: 'Build locally, start services on a remote machine or run everything on a CI worker. Assign each component its own execution target.',
+    text: 'Start with both components on your machine or CI worker. To run just the API over SSH, switch its runner from local to vm.',
     yaml: `runners:
   local:
     type: local
@@ -31,33 +54,10 @@ const manifest = [
   config:
     path: .ork`,
   },
-  {
-    name: 'Components', href: '/concepts/components/', title: 'Compose your environment.',
-    text: 'Combine infrastructure, services and scripts in any order your dependencies allow. Pass outputs between components, even when they use different tools or run on different machines.',
-    yaml: `components:
-  build:
-    type: script
-    runner: local
-    source:
-      files:
-        build.sh: ./build.sh
-    outputs:
-      - name: tag
-  api:
-    type: docker-compose
-    runner: vm
-    depends_on:
-      - build
-    env:
-      IMAGE_TAG: "\${build.outputs.tag}"
-    source:
-      files:
-        compose.yml: ./api.yml`,
-  },
 ];
 const lifecycle = [
   {name:'Up', command:'up', summary:'Start an environment from your manifest. ork runs components in dependency order and passes outputs between them.', title:'Bring it up.', text:'Give your environment a name. ork runs components in dependency order and passes outputs between them. Start another environment from the same manifest whenever you need one.', note:'Each project and environment gets its own state and working directories. Give external resources distinct names, too.'},
-  {name:'Inspect', command:'state inspect', summary:'See which components ran, where they ran and their last recorded status. Add -o json to read saved outputs.', title:'Look inside.', text:'Discover what makes up an environment. See where each component ran, inspect its recorded status and query outputs such as published ports and resource identifiers.', note:'Find environments with ork env ls. Add -o json to the inspect command to query saved outputs in scripts and CI pipelines.'},
+  {name:'Inspect', command:'state inspect', summary:'See which components ran, where they ran and their last recorded status. Use --get build.outputs.tag to read the image tag.', title:'Look inside.', text:'Discover what makes up an environment. See where each component ran, inspect its recorded status and query outputs such as published ports and resource identifiers.', note:'Add --get build.outputs.tag to print just the image tag for the next step in CI.'},
   {name:'Down', command:'down', summary:'Clean up in reverse order. If teardown stops, fix the issue and retry. ork skips components it already destroyed.', title:'Tear it down.', text:'Remove an environment with a single command. ork uses saved state to clean up components in reverse order and records progress if teardown is interrupted.', note:'If cleanup fails, fix the issue and retry. ork remembers which components have already been destroyed.'},
 ];
 const adapters = [
@@ -81,9 +81,16 @@ const docs = [
     <h1>Ephemeral environments,<br/><em>on demand.</em></h1>
     <p class="lead">
       <strong>Your tools already work. Make them work together.</strong>
-      Compose infrastructure, services and scripts into environments you can spin up independently, run in parallel and tear down on demand.
+      Compose infrastructure, services and scripts into environments your team can run in parallel. Give each branch, demo or coding agent its own stack.
     </p>
     <div class="row"><a class="cta" href="/getting-started/quickstart/">Get started →</a><a class="outline" href="/use-cases/">Use cases</a></div>
+    <div class="install">
+      <code>curl -fsSL https://tryork.dev/install | sh</code>
+      <button type="button" aria-label="Copy install command" title="Copy install command">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"/></svg>
+      </button>
+      <span role="status"></span>
+    </div>
     <a class="next" href="#examples" aria-label="Scroll to the manifest">↓</a>
   </section>
 
@@ -196,6 +203,20 @@ const docs = [
   const headerObserver = new ResizeObserver(fitHero);
   document.querySelectorAll('body > header').forEach(el=>headerObserver.observe(el));
   fitHero();
+
+  const install = document.querySelector<HTMLElement>('.install')!;
+  const status = install.querySelector<HTMLElement>('[role=status]')!;
+  let copyTimer: number;
+  install.querySelector('button')!.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(install.querySelector('code')!.textContent!);
+      status.textContent = 'Copied';
+    } catch {
+      status.textContent = 'Select the command to copy it';
+    }
+    clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => { status.textContent = ''; }, 2200);
+  });
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const compact = matchMedia('(max-width: 760px)');
@@ -315,6 +336,10 @@ const docs = [
   .cta,.outline { border-radius:40px; min-width:146px; padding:13px 23px; border:1px solid var(--ink); }
   .cta { background:var(--ink); }
   .outline:hover,.cta:hover { background:var(--accent); border-color:var(--accent); color:var(--bg); text-decoration:none; }
+  .install { display:flex; align-items:center; max-width:100%; margin-top:20px; position:relative; color:var(--muted); }
+  .install code { font-size:clamp(10px,2.6vw,13px); user-select:all; overflow-wrap:anywhere; }
+  .install button { display:grid; place-items:center; color:var(--accent); width:40px; height:44px; flex:none; }
+  .install [role=status] { position:absolute; width:100%; top:95%; font-size:13px; color:var(--accent); }
   .story { border-top:1px solid var(--line); }
   .config { background:var(--surface); }
   .story.pinned { height:244svh; }
@@ -344,7 +369,7 @@ const docs = [
   .lifecycle-list { display:none; }
   .stage { background:radial-gradient(var(--line) .9px,transparent 1px) center/14px 14px; padding:20px 0; }
   .art { height:min(53svh,43vw,480px); transform:translateY(var(--offset,0px)); }
-  .terminal { margin:40px auto 0; width:fit-content; padding:12px 22px; background:var(--ink); color:var(--bg); border-radius:30px; }
+  .terminal { margin:40px auto 0; width:fit-content; padding:12px 22px; background:var(--editor); color:var(--code); border-radius:30px; }
   .terminal span { color:var(--bright); }
   .adapters { display:grid; grid-template-columns:repeat(4,1fr); margin:40px 0; border-block:1px solid var(--line); }
   .adapters a { padding:30px 20px; }
@@ -376,6 +401,7 @@ const docs = [
     h1 { font-size:clamp(44px,15vw,72px); line-height:.99; }
     .opening p { font-size:clamp(16px,4.3vw,19px); max-width:36ch; margin-block:26px 30px; }
     .opening strong { margin-bottom:12px; line-height:1.4; }
+    .install { margin-top:12px; }
     .screen,.docs { grid-template-columns:minmax(0,1fr); gap:24px; }
     .screen { min-height:0; padding-block:48px; }
     .config .screen { touch-action:pan-y pinch-zoom; }
@@ -385,12 +411,12 @@ const docs = [
     .copy h3 { line-height:1.25; letter-spacing:-.025em; }
     .copy p,.copy .note { font-size:16px; margin:12px 0; }
     .copy .label { margin-bottom:14px; }
-    .steps { display:grid; grid-template-columns:1fr .8fr 1.25fr; padding:4px; margin:24px 0;
+    .steps { display:grid; grid-template-columns:1.25fr 1fr .8fr; padding:4px; margin:24px 0;
       background:var(--case-heading); border-radius:14px; border:0; gap:2px; }
     .steps button { min-height:44px; font-size:clamp(13px,3.7vw,16px); padding:0 3px; border:0; border-radius:10px; }
     .steps button[aria-pressed=true] { color:var(--bg); background:var(--accent); }
-    .filebar { padding:0 16px; }
-    .filebar span { display:none; }
+    .filebar { padding:0 16px; min-height:44px; }
+    .file .filebar span { display:none; }
     .expand { display:block; color:var(--bright); min-height:44px; padding:0 8px; margin-right:-8px; }
     .window { max-height:none; }
     .listing { transform:none; padding:10px 0; }

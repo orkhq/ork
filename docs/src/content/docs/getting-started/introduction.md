@@ -5,6 +5,8 @@ description: Create, inspect and tear down independent environments from one ork
 
 ork is a CLI for creating and managing ephemeral environments. Define the infrastructure, services and scripts your application needs in `ork.yaml`. Use the same manifest for a branch, a developer, a test run or a coding agent.
 
+ork is in alpha. The `ork/1.0` value in `ork.yaml` identifies the manifest format. Fields and adapter behaviour can still change between releases.
+
 ## One project, two environments
 
 Suppose your project is called `storefront`. Two branches change different parts of the checkout flow. From the directory containing your manifest, start an environment for each branch.

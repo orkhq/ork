@@ -16,6 +16,12 @@ For CI, prefer:
 - ambient cloud authentication, such as OIDC
 - manifests that avoid embedding credentials
 
+## Coordinate setup and teardown
+
+Only one job should change a given project and environment at a time. The [state backends](/reference/state-backends/#locking) do not lock writes. The example below uses a GitHub Actions concurrency group per PR so cleanup waits for setup while other PRs can run in parallel. Coordinate manual runs and other CI systems separately.
+
+Keep the original manifest revision accessible after branch deletion. A cleanup worker needs the manifest, access to the same state backend and credentials for the original runners. If the branch or runner configuration changes, use the saved revision for teardown.
+
 ## State Backend
 
 Use an object-store backend when local state will not survive between jobs.

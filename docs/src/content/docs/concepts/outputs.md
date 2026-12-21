@@ -36,6 +36,16 @@ outputs:
 
 Outputs are required by default.
 
+## Read a saved output
+
+Use the same reference without the `${...}` wrapper in the CLI. For a component named `gateway` that declares `url`, run
+
+```sh
+ork state inspect -e pr-128 --get gateway.outputs.url
+```
+
+The command prints the saved value and exits with an error if the output is missing. [See the CLI reference](/reference/cli/#read-a-single-output).
+
 ## Sensitive Outputs
 
 Sensitive outputs are available during the same `ork up` process that produced them, but they are not persisted in state.

@@ -22,11 +22,10 @@ ork env ls
 ork state inspect -e "$id"
 ```
 
-Use the table first. It shows the last recorded component statuses, stages and runners. For a known output, select only the needed field from JSON. For example, if the Compose component is `stack` and the service is `api`, the following reads the host port assigned to container port 8080. Check the command exit status and use pipefail where supported.
+Use the table first. It shows the last recorded component statuses, stages and runners. For a known output, use `--get` and check the exit status. For example, if the Compose component is `stack` and the service is `api`, the following reads the host port assigned to container port 8080.
 
 ```sh
-ork state inspect -e "$id" -o json |
-  jq -er '.components[] | select(.name == "stack") | .outputs["_meta.ports.services.api.8080"]'
+ork state inspect -e "$id" --get stack.outputs._meta.ports.services.api.8080
 ```
 
 Raw state may contain payloads, source, paths and operational data. Avoid dumping it in chat or logs. A saved `applied` status does not prove readiness. Confirm the endpoint from the correct runner or network and run the project's actual checks. An SSH runner's localhost is remote.

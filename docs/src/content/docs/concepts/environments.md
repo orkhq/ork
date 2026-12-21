@@ -23,9 +23,15 @@ ork state inspect --env-id pr-123
 ork down --env-id pr-123
 ```
 
-Ork scopes runner directories to `<workdir>/ork/<project>/<env-id>/<component>`. It also scopes generated Compose project names and CloudFormation stack names. Make sure your scripts and explicitly named resources use distinct names when environments run together.
+ork scopes generated Compose project names and CloudFormation stack names. Make sure your scripts and explicitly named resources use distinct names when environments run together.
 
 Use [`ork environments list`](/reference/cli/#environments-list) to find saved environments for the current project. Use `ork env ls --all` to see every project sharing the configured backend. The list reflects the last saved state, so a failed run can appear alongside successful ones.
+
+## Runner files
+
+On each runner, ork stages files under `<workdir>/.orkops/<project>/<env-id>/<component>/`. The optional `workdir` sets the base directory. For example, `workdir: /srv/work` puts the `api` component of `storefront` under `/srv/work/.orkops/storefront/pr-128/api/` for environment `pr-128`. Use `$ORK_WORKDIR` in scripts to refer to the component directory.
+
+Runner files can remain after teardown. Keep them out of Git. Releases through `v0.1.0-dev.6` used `ork/` in place of `.orkops/`. Keep existing directories in place until `ork down` finishes because ork uses the paths saved at apply time.
 
 ## State Bundle
 

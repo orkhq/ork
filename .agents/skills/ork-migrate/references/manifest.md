@@ -78,4 +78,4 @@ Choose one source mode per component. The keys in `source.files` and `with` are 
 
 Use `inputs` for parameters and `${inputs.name}` for references. Prefer ignored parameter files or existing credential providers for secrets. Sensitive outputs are available only during the producing run. Never require them for a later teardown.
 
-The default backend stores state under `.ork/<project>/<env-id>/`. Runner work directories use `<workdir>/ork/<project>/<env-id>/<component>/`. Keep both out of commits without hiding unrelated source. Retain state and artifacts until teardown succeeds.
+The default backend stores state under `.ork/<project>/<env-id>/`. Runner work directories use `<workdir>/.orkops/<project>/<env-id>/<component>/`. Keep both out of commits without hiding unrelated source. Retain state and artifacts until teardown succeeds.

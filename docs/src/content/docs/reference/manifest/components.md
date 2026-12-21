@@ -30,7 +30,7 @@ components:
 | `type` | Yes | Adapter name, such as `script`, `docker-compose`, `terraform`, or `cloudformation`. |
 | `runner` | Yes | Runner name from the `runners` map. |
 | `depends_on` | No | Components that must apply before this component. Destroy runs in reverse state order. |
-| `workdir` | No | Component work directory on the runner. ork builds a default when omitted. |
+| `workdir` | No | Base directory on the runner. ork appends `.orkops/<project>/<env-id>/<component>/`. |
 | `source` | Adapter-specific | Component source. Each adapter decides which source modes it supports. |
 | `with` | No | Supporting files copied into the component workdir but not treated as executable/source entrypoints. |
 | `config` | Adapter-specific | Adapter configuration. |

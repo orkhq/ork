@@ -44,7 +44,9 @@ Look for `hello from ork` followed by `Apply complete!`. Two directories now exi
 | Path | What it holds |
 | --- | --- |
 | `.ork/hello/demo/` | State used for inspection, recovery and teardown |
-| `ork/hello/demo/setup/` | The script and its output file on the local runner |
+| `.orkops/hello/demo/setup/` | The script and its output file on the local runner |
+
+Keep both directories out of version control. On releases through `v0.1.0-dev.6`, look for the runner files under `ork/hello/demo/setup/` instead.
 
 ## 4. Inspect the result
 
@@ -53,6 +55,12 @@ ork state inspect -e demo
 ```
 
 Find `setup` in the table. Its status should be `applied` and its stage should be `post_apply`. The table omits output values and artifact contents.
+
+Read the saved message directly. This prints `hello from ork`.
+
+```sh
+ork state inspect -e demo --get setup.outputs.message
+```
 
 If a step failed, follow the [recovery guide](/concepts/state-and-recovery/) before continuing.
 

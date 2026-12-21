@@ -18,7 +18,7 @@ Artifacts can include tool-local state such as Terraform state. Terraform state 
 
 ## Recommendations
 
-- Keep `.ork` ignored.
+- Ignore `.ork/` and `.orkops/`. Staged scripts and output files can contain sensitive values.
 - Do not commit local state bundles.
 - Use private buckets for object-store state.
 - Enable bucket encryption for S3 state.

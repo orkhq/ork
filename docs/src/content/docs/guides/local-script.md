@@ -42,6 +42,7 @@ Inspect state:
 
 ```sh
 ork state inspect --env-id script-demo
+ork state inspect --env-id script-demo --get setup.outputs.message
 ```
 
 Destroy it:

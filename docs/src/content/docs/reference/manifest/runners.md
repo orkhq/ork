@@ -19,7 +19,9 @@ runners:
       user: root
       auth:
         method: password
-        password: "${inputs.ssh_password}"
+        password: "${SSH_PASSWORD}"
+      host_key:
+        known_hosts: ~/.ssh/known_hosts
 ```
 
 | Field | Required | Description |
@@ -74,6 +76,8 @@ Config fields:
 | `auth.key_path` | For key auth | Empty | Local private key path read by ork. |
 | `host_key.known_hosts` | One host key mode required | Empty | Known hosts file used for host key verification. |
 | `host_key.insecure` | One host key mode required | `false` | Disables host key verification. Use only for disposable development hosts. |
+
+Both `key_path` and `known_hosts` expand a leading `~/` on the CLI host. For key authentication, supply a private key without a passphrase.
 
 Exactly one host key mode must be configured: `host_key.known_hosts` or `host_key.insecure`.
 

@@ -30,7 +30,7 @@ runners:
 
 SSH runners execute through a remote shell wrapper and copy files over SSH/SFTP.
 
-SSH host key verification is required. Configure either `known_hosts` or explicit `insecure` mode:
+Set `auth.method` to `key` or `password`. Omitting it fails before the connection starts. ork reads the private key and known hosts file on the machine running the CLI. Both paths accept `~/` for that user’s home directory.
 
 ```yaml
 runners:
@@ -40,8 +40,11 @@ runners:
       host: example.com
       port: 22
       user: deploy
+      auth:
+        method: key
+        key_path: ~/.ssh/id_ed25519
       host_key:
         known_hosts: ~/.ssh/known_hosts
 ```
 
-Use `host_key.insecure: true` only for local development or throwaway test hosts.
+Configure exactly one host key mode. Prefer a verified `known_hosts` file. Reserve `host_key.insecure: true` for disposable development hosts. See [SSH runner settings](/reference/manifest/runners/#ssh).
