@@ -5,7 +5,9 @@ import AdapterIcon from './AdapterIcon.astro';
 
 const manifest = [
   {
-    name: 'Components', href: '/concepts/components/', title: 'Compose your environment.',
+    name: 'Components',
+    href: '/concepts/components/',
+    title: 'Compose your environment.',
     text: 'Combine infrastructure, services and scripts in any order your dependencies allow. Pass outputs between components, even when they use different tools or run on different machines.',
     yaml: `components:
   build:
@@ -28,7 +30,9 @@ const manifest = [
         compose.yml: ./api.yml`,
   },
   {
-    name: 'Runners', href: '/concepts/runners/', title: 'Run components where they belong.',
+    name: 'Runners',
+    href: '/concepts/runners/',
+    title: 'Run components where they belong.',
     text: 'Start with both components on your machine or CI worker. To run just the API over SSH, switch its runner from local to vm.',
     yaml: `runners:
   local:
@@ -47,7 +51,9 @@ const manifest = [
         known_hosts: ~/.ssh/known_hosts`,
   },
   {
-    name: 'State', href: '/reference/state-backends/', title: 'Where ork’s memory lives.',
+    name: 'State',
+    href: '/reference/state-backends/',
+    title: 'Where ork’s memory lives.',
     text: 'ork records what ran, where it ran and what it produced. Keep state locally or share it through S3 so another job can pick up where you left off.',
     yaml: `state:
   backend: local
@@ -56,38 +62,92 @@ const manifest = [
   },
 ];
 const lifecycle = [
-  {name:'Up', command:'up', summary:'Start an environment from your manifest. ork runs components in dependency order and passes outputs between them.', title:'Bring it up.', text:'Give your environment a name. ork runs components in dependency order and passes outputs between them. Start another environment from the same manifest whenever you need one.', note:'Each project and environment gets its own state and working directories. Give external resources distinct names, too.'},
-  {name:'Inspect', command:'state inspect', summary:'See which components ran, where they ran and their last recorded status. Use --get build.outputs.tag to read the image tag.', title:'Look inside.', text:'Discover what makes up an environment. See where each component ran, inspect its recorded status and query outputs such as published ports and resource identifiers.', note:'Add --get build.outputs.tag to print just the image tag for the next step in CI.'},
-  {name:'Down', command:'down', summary:'Clean up in reverse order. If teardown stops, fix the issue and retry. ork skips components it already destroyed.', title:'Tear it down.', text:'Remove an environment with a single command. ork uses saved state to clean up components in reverse order and records progress if teardown is interrupted.', note:'If cleanup fails, fix the issue and retry. ork remembers which components have already been destroyed.'},
+  {
+    name: 'Up',
+    command: 'up',
+    summary:
+      'Start an environment from your manifest. ork runs components in dependency order and passes outputs between them.',
+    title: 'Bring it up.',
+    text: 'Give your environment a name. ork runs components in dependency order and passes outputs between them. Start another environment from the same manifest whenever you need one.',
+    note: 'Each project and environment gets its own state and working directories. Give external resources distinct names, too.',
+  },
+  {
+    name: 'Inspect',
+    command: 'state inspect',
+    summary:
+      'See which components ran, where they ran and their last recorded status. Use --get build.outputs.tag to read the image tag.',
+    title: 'Look inside.',
+    text: 'Discover what makes up an environment. See where each component ran, inspect its recorded status and query outputs such as published ports and resource identifiers.',
+    note: 'Add --get build.outputs.tag to print just the image tag for the next step in CI.',
+  },
+  {
+    name: 'Down',
+    command: 'down',
+    summary:
+      'Clean up in reverse order. If teardown stops, fix the issue and retry. ork skips components it already destroyed.',
+    title: 'Tear it down.',
+    text: 'Remove an environment with a single command. ork uses saved state to clean up components in reverse order and records progress if teardown is interrupted.',
+    note: 'If cleanup fails, fix the issue and retry. ork remembers which components have already been destroyed.',
+  },
 ];
 const adapters = [
-  ['script','Script','Run custom workflows and expose outputs to other components.'],
-  ['docker-compose','Docker Compose','Start service stacks and discover dynamically assigned ports.'],
-  ['terraform','Terraform','Provision infrastructure and pass resource outputs downstream.'],
-  ['cloudformation','CloudFormation','Manage AWS stacks using existing templates. Early support.'],
+  ['script', 'Script', 'Run custom workflows and expose outputs to other components.'],
+  [
+    'docker-compose',
+    'Docker Compose',
+    'Start service stacks and discover dynamically assigned ports.',
+  ],
+  ['terraform', 'Terraform', 'Provision infrastructure and pass resource outputs downstream.'],
+  [
+    'cloudformation',
+    'CloudFormation',
+    'Manage AWS stacks using existing templates. Early support.',
+  ],
 ];
 const docs = [
-  ['Quickstart','Run a local script from setup through teardown.','getting-started/quickstart'],
-  ['Agent skills','Help your coding agent adopt ork and run environments.','getting-started/skills'],
-  ['Core concepts','Understand components, runners and dependencies.','concepts/components'],
-  ['Guides','Connect Compose services and run a health check.','guides/docker-compose'],
-  ['Manifest reference','Look up fields and configuration examples.','reference/manifest'],
-  ['CLI reference','Find commands, flags and output formats.','reference/cli'],
+  ['Quickstart', 'Run a local script from setup through teardown.', 'getting-started/quickstart'],
+  [
+    'Agent skills',
+    'Help your coding agent adopt ork and run environments.',
+    'getting-started/skills',
+  ],
+  ['Core concepts', 'Understand components, runners and dependencies.', 'concepts/components'],
+  ['Guides', 'Connect Compose services and run a health check.', 'guides/docker-compose'],
+  ['Manifest reference', 'Look up fields and configuration examples.', 'reference/manifest'],
+  ['CLI reference', 'Find commands, flags and output formats.', 'reference/cli'],
 ];
 ---
+
 <div class="product">
   <section class="opening wrap">
-    <span class="label"><span class="eyebrow-prefix">ork CLI &nbsp; / &nbsp; </span>Environment orchestration</span>
-    <h1>Ephemeral environments,<br/><em>on demand.</em></h1>
+    <span class="label"
+      ><span class="eyebrow-prefix">ork CLI &nbsp; / &nbsp; </span>Environment orchestration</span
+    >
+    <h1>Ephemeral environments,<br /><em>on demand.</em></h1>
     <p class="lead">
       <strong>Your tools already work. Make them work together.</strong>
-      Compose infrastructure, services and scripts into environments your team can run in parallel. Give each branch, demo or coding agent its own stack.
+      Compose infrastructure, services and scripts into environments your team can run in parallel. Give
+      each branch, demo or coding agent its own stack.
     </p>
-    <div class="row"><a class="cta" href="/getting-started/quickstart/">Get started →</a><a class="outline" href="/use-cases/">Use cases</a></div>
+    <div class="row">
+      <a class="cta" href="/getting-started/quickstart/">Get started →</a><a
+        class="outline"
+        href="/use-cases/">Use cases</a>
+    </div>
     <div class="install">
       <code>curl -fsSL https://tryork.dev/install | sh</code>
       <button type="button" aria-label="Copy install command" title="Copy install command">
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"/></svg>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+          ><rect x="7" y="7" width="10" height="11" rx="2"></rect><path
+            d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"></path></svg
+        >
       </button>
       <span role="status"></span>
     </div>
@@ -98,36 +158,52 @@ const docs = [
     <div class="screen wrap">
       <div class="copy">
         <span class="label">01 &nbsp; / &nbsp; ork.yaml</span>
-        <h2>Define once.<br/><em>Run as many as you need.</em></h2>
+        <h2>Define once.<br /><em>Run as many as you need.</em></h2>
         <div class="steps" role="group" aria-label="Manifest highlights">
-          {manifest.map(({name},i)=><button aria-pressed={i===0}>{name}</button>)}
+          {manifest.map(({ name }, i) => <button aria-pressed={i === 0}>{name}</button>)}
         </div>
         <div aria-live="polite">
-          {manifest.map(({title,text,name,href},i)=>(
-            <div data-panel hidden={i!==0}>
-              <h3>{title}</h3><p>{text}</p>
-              <a href={href}>Explore {name === 'State' ? 'state backends' : name.toLowerCase()} →</a>
-            </div>
-          ))}
+          {
+            manifest.map(({ title, text, name, href }, i) => (
+              <div data-panel hidden={i !== 0}>
+                <>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </>
+                <a href={href}>
+                  Explore {name === 'State' ? 'state backends' : name.toLowerCase()} →
+                </a>
+              </div>
+            ))
+          }
         </div>
       </div>
       <div class="file">
         <div class="filebar">
           <strong>ork.yaml</strong><span>excerpt</span>
-          <button class="expand" aria-expanded="false" aria-controls="manifest-code">Show all</button>
+          <button class="expand" aria-expanded="false" aria-controls="manifest-code"
+            >Show all</button
+          >
         </div>
         <div class="window" id="manifest-code">
           <div class="listing">
             <code>version: ork/1.0</code>
             <code>name: storefront</code>
-            {manifest.map(({yaml},i)=>(
-              <div class="block" data-block={i}>
-                {yaml.split('\n').map(line=>{
-                  const [,key,value] = line.match(/^(\s*[\w.]+:)(.*)$/) || ['', '', line];
-                  return <code><b>{key}</b>{value}</code>;
-                })}
-              </div>
-            ))}
+            {
+              manifest.map(({ yaml }, i) => (
+                <div class="block" data-block={i}>
+                  {yaml.split('\n').map((line) => {
+                    const [, key, value] = line.match(/^(\s*[\w.]+:)(.*)$/) || ['', '', line];
+                    return (
+                      <code>
+                        <b>{key}</b>
+                        {value}
+                      </code>
+                    );
+                  })}
+                </div>
+              ))
+            }
           </div>
         </div>
       </div>
@@ -139,27 +215,47 @@ const docs = [
       <div class="stage">
         <div class="art"><LifecycleArt /></div>
         <div class="terminal">
-          {lifecycle.map(({command},i)=><code data-command hidden={i!==0}><span>$</span> ork {command} -e sandbox</code>)}
+          {
+            lifecycle.map(({ command }, i) => (
+              <code data-command hidden={i !== 0}>
+                <span>$</span> ork {command} -e sandbox
+              </code>
+            ))
+          }
         </div>
       </div>
       <div class="copy">
         <span class="label">02 &nbsp; / &nbsp; From creation to teardown</span>
         <div class="steps" role="group" aria-label="Lifecycle command">
-          {lifecycle.map(({name},i)=><button aria-pressed={i===0}>{name}</button>)}
+          {lifecycle.map(({ name }, i) => <button aria-pressed={i === 0}>{name}</button>)}
         </div>
         <div aria-live="polite">
-          {lifecycle.map(({title,text,note},i)=>(
-            <div data-panel hidden={i!==0}><h2>{title}</h2><p>{text}</p><p class="note">{note}</p></div>
-          ))}
+          {
+            lifecycle.map(({ title, text, note }, i) => (
+              <div data-panel hidden={i !== 0}>
+                <>
+                  <h2>{title}</h2>
+                  <p>{text}</p>
+                  <p class="note">{note}</p>
+                </>
+              </div>
+            ))
+          }
         </div>
         <ol class="lifecycle-list">
-          {lifecycle.map(({title,command,summary})=>(
-            <li>
-              <h2>{title}</h2>
-              <div class="terminal"><code><span aria-hidden="true">$</span> ork {command} -e sandbox</code></div>
-              <p>{summary}</p>
-            </li>
-          ))}
+          {
+            lifecycle.map(({ title, command, summary }) => (
+              <li>
+                <h2>{title}</h2>
+                <div class="terminal">
+                  <code>
+                    <span aria-hidden="true">$</span> ork {command} -e sandbox
+                  </code>
+                </div>
+                <p>{summary}</p>
+              </li>
+            ))
+          }
         </ol>
         <a href="/reference/cli/">Read the CLI reference →</a>
       </div>
@@ -169,26 +265,53 @@ const docs = [
   <section class="section wrap">
     <span class="label">03 &nbsp; / &nbsp; Adapters</span>
     <h2>Built around <em>your existing stack.</em></h2>
-    <p class="lead">Keep your Compose files, Terraform modules and scripts. ork coordinates their lifecycle through adapters.</p>
+    <p class="lead">
+      Keep your Compose files, Terraform modules and scripts. ork coordinates their lifecycle
+      through adapters.
+    </p>
     <div class="adapters">
-      {adapters.map(([name,title,text])=>(
-        <a href={`/adapters/${name}/`}>
-          <AdapterIcon name={name} />
-          <h3>{title} <span>↗</span></h3><p>{text}</p>
-        </a>
-      ))}
+      {
+        adapters.map(([name, title, text]) => (
+          <a href={`/adapters/${name}/`}>
+            <AdapterIcon name={name} />
+            <>
+              <h3>
+                {title} <span>↗</span>
+              </h3>
+              <p>{text}</p>
+            </>
+          </a>
+        ))
+      }
     </div>
-    <p><strong>More adapters are on the way.</strong> Need something else today? Use the <a href="/adapters/script/">script adapter</a> and <a href="/concepts/lifecycle-hooks/">lifecycle hooks</a> to integrate your existing CLI.</p>
+    <p>
+      <strong>More adapters are on the way.</strong> Need something else today? Use the <a
+        href="/adapters/script/">script adapter</a
+      > and <a href="/concepts/lifecycle-hooks/">lifecycle hooks</a> to integrate your existing CLI.
+    </p>
   </section>
   <section class="section wrap docs">
-    <div><span class="label">04 &nbsp; / &nbsp; Documentation</span>
+    <div>
+      <span class="label">04 &nbsp; / &nbsp; Documentation</span>
       <h2>Explore <em>the docs.</em></h2>
       <a class="cta" href="/getting-started/introduction/">Read the introduction →</a>
     </div>
     <div>
-      {docs.map(([title,description,url])=>(
-        <a class="doc" href={`/${url}/`}><span><strong>{title}</strong><small>{description}</small></span><span>→</span></a>
-      ))}
+      {
+        docs.map(([title, description, url]) => (
+          <a class="doc" href={`/${url}/`}>
+            <>
+              <span>
+                <>
+                  <strong>{title}</strong>
+                  <small>{description}</small>
+                </>
+              </span>
+              <span>→</span>
+            </>
+          </a>
+        ))
+      }
     </div>
   </section>
 </div>
@@ -201,7 +324,7 @@ const docs = [
     opening.style.setProperty('--header-height', top + 'px');
   };
   const headerObserver = new ResizeObserver(fitHero);
-  document.querySelectorAll('body > header').forEach(el=>headerObserver.observe(el));
+  document.querySelectorAll('body > header').forEach((el) => headerObserver.observe(el));
   fitHero();
 
   const install = document.querySelector<HTMLElement>('.install')!;
@@ -215,7 +338,9 @@ const docs = [
       status.textContent = 'Select the command to copy it';
     }
     clearTimeout(copyTimer);
-    copyTimer = window.setTimeout(() => { status.textContent = ''; }, 2200);
+    copyTimer = window.setTimeout(() => {
+      status.textContent = '';
+    }, 2200);
   });
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -226,7 +351,7 @@ const docs = [
     expand.setAttribute('aria-expanded', String(expanded));
     expand.textContent = expanded ? 'Show selection' : 'Show all';
   });
-  const stories = Array.from(document.querySelectorAll<HTMLElement>('.story')).map(story=>{
+  const stories = Array.from(document.querySelectorAll<HTMLElement>('.story')).map((story) => {
     const screen = story.querySelector<HTMLElement>('.screen')!;
     const buttons = story.querySelectorAll<HTMLButtonElement>('.steps button');
     const panels = story.querySelectorAll<HTMLElement>('[data-panel]');
@@ -249,229 +374,701 @@ const docs = [
     }
     let distance = 0;
     function select(index: number) {
-      if(index === active) return;
+      if (index === active) return;
       active = index;
       positionYaml();
       story.dataset.active = String(index);
-      buttons.forEach((button,i)=>{
-        button.setAttribute('aria-pressed',String(i===index));
-        panels[i].hidden=i!==index;
-        if(commands[i]) commands[i].hidden=i!==index;
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        panels[i].hidden = i !== index;
+        if (commands[i]) commands[i].hidden = i !== index;
       });
     }
-    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
-      if(distance) {
-        const start=story.getBoundingClientRect().top+window.scrollY;
-        window.scrollTo({top:start+distance*i/(buttons.length-1),behavior:'instant'});
-      }
-      select(i);
-    }));
+    buttons.forEach((button, i) =>
+      button.addEventListener('click', () => {
+        if (distance) {
+          const start = story.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({
+            top: start + (distance * i) / (buttons.length - 1),
+            behavior: 'instant',
+          });
+        }
+        select(i);
+      }),
+    );
     // Leave vertical scrolling and pinch zoom to the browser.
     let start: Touch | undefined;
-    screen.addEventListener('touchstart', event => {
-      start = listing && compact.matches && event.touches.length === 1 ? event.touches[0] : undefined;
-    }, {passive:true});
-    screen.addEventListener('touchcancel', () => { start = undefined; });
-    screen.addEventListener('touchend', event => {
-      if (!start) return;
-      const end = event.changedTouches[0];
-      const dx = end.clientX - start.clientX;
-      const dy = end.clientY - start.clientY;
+    screen.addEventListener(
+      'touchstart',
+      (event) => {
+        start =
+          listing && compact.matches && event.touches.length === 1 ? event.touches[0] : undefined;
+      },
+      { passive: true },
+    );
+    screen.addEventListener('touchcancel', () => {
       start = undefined;
-      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 2) return;
-      const next = active + (dx < 0 ? 1 : -1);
-      if (buttons[next]) select(next);
-    }, {passive:true});
+    });
+    screen.addEventListener(
+      'touchend',
+      (event) => {
+        if (!start) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - start.clientX;
+        const dy = end.clientY - start.clientY;
+        start = undefined;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 2) return;
+        const next = active + (dx < 0 ? 1 : -1);
+        if (buttons[next]) select(next);
+      },
+      { passive: true },
+    );
     function update() {
-      if(!distance) return;
+      if (!distance) return;
       const top = story.getBoundingClientRect().top;
-      if(top>innerHeight || top< -story.offsetHeight) return;
-      const progress = Math.max(0,Math.min(1,-top/distance));
-      select(Math.round(progress*(buttons.length-1)));
-      story.style.setProperty('--offset', (progress-.5)*48+'px');
+      if (top > innerHeight || top < -story.offsetHeight) return;
+      const progress = Math.max(0, Math.min(1, -top / distance));
+      select(Math.round(progress * (buttons.length - 1)));
+      story.style.setProperty('--offset', (progress - 0.5) * 48 + 'px');
     }
     function measure() {
-      const pinned=!compact.matches && motion.matches && innerHeight>570 && screen.offsetHeight<=innerHeight+1;
-      story.classList.toggle('pinned',pinned);
-      distance=pinned ? story.offsetHeight-screen.offsetHeight : 0;
-      if(!distance) story.style.removeProperty('--offset');
+      const pinned =
+        !compact.matches &&
+        motion.matches &&
+        innerHeight > 570 &&
+        screen.offsetHeight <= innerHeight + 1;
+      story.classList.toggle('pinned', pinned);
+      distance = pinned ? story.offsetHeight - screen.offsetHeight : 0;
+      if (!distance) story.style.removeProperty('--offset');
       positionYaml();
       update();
     }
     new ResizeObserver(measure).observe(screen);
-    motion.addEventListener('change',measure);
-    compact.addEventListener('change',measure);
+    motion.addEventListener('change', measure);
+    compact.addEventListener('change', measure);
     measure();
     return update;
   });
   let frame = 0;
-  window.addEventListener('scroll',()=>{
-    if(!frame) frame=requestAnimationFrame(()=>{
-      stories.forEach(update=>update());
-      frame=0;
-    });
-  },{passive:true});
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          stories.forEach((update) => update());
+          frame = 0;
+        });
+    },
+    { passive: true },
+  );
 </script>
 <style>
-  h1,h2 { font:400 clamp(42px,5.4vw,76px)/1.04 Georgia,serif; letter-spacing:-.055em; }
-  h1 { font-size:clamp(39px,6.9vw,92px); }
-  h3 { font-size:clamp(20px,2vw,26px); }
-  em { color:var(--accent); }
-  .copy a,.section p a,.doc>span:last-child { color:var(--accent); }
+  h1,
+  h2 {
+    font:
+      400 clamp(42px, 5.4vw, 76px)/1.04 Georgia,
+      serif;
+    letter-spacing: -0.055em;
+  }
+  h1 {
+    font-size: clamp(39px, 6.9vw, 92px);
+  }
+  h3 {
+    font-size: clamp(20px, 2vw, 26px);
+  }
+  em {
+    color: var(--accent);
+  }
+  .copy a,
+  .section p a,
+  .doc > span:last-child {
+    color: var(--accent);
+  }
   .opening {
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    position:relative;
-    min-height:calc(100dvh - var(--header-height, 128px));
-    text-align:center;
-    padding:32px 0 max(76px, 10svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: calc(100dvh - var(--header-height, 128px));
+    text-align: center;
+    padding: 32px 0 max(76px, 10svh);
   }
-  .opening p { margin-inline:auto; max-width:56ch; }
-  .opening strong { display:block; color:var(--ink); font-weight:600; margin-bottom:.4em; text-wrap:balance; }
-  .next { position:absolute; bottom:14px; width:44px; line-height:44px; color:var(--accent); font-size:24px; }
-  .next:hover { text-decoration:none; }
-  .row { justify-content:center; gap:12px; }
-  .cta,.outline { border-radius:40px; min-width:146px; padding:13px 23px; border:1px solid var(--ink); }
-  .cta { background:var(--ink); }
-  .outline:hover,.cta:hover { background:var(--accent); border-color:var(--accent); color:var(--bg); text-decoration:none; }
-  .install { display:flex; align-items:center; max-width:100%; margin-top:20px; position:relative; color:var(--muted); }
-  .install code { font-size:clamp(10px,2.6vw,13px); user-select:all; overflow-wrap:anywhere; }
-  .install button { display:grid; place-items:center; color:var(--accent); width:40px; height:44px; flex:none; }
-  .install [role=status] { position:absolute; width:100%; top:95%; font-size:13px; color:var(--accent); }
-  .story { border-top:1px solid var(--line); }
-  .config { background:var(--surface); }
-  .story.pinned { height:244svh; }
-  .screen,.docs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7%; align-items:center; }
-  .screen { min-height:100svh; padding-block:5svh; }
-  .pinned .screen { position:sticky; top:0; }
-  .copy { transform:translateY(calc(-.65 * var(--offset,0px))); }
-  .copy p { font-size:clamp(16px,1.45vw,20px); margin:16px 0 22px; max-width:44ch; }
-  .copy .note { font-size:16px; padding-left:16px; border-left:2px solid var(--accent); }
-  .copy a { font-weight:600; }
-  .copy [aria-live] { display:grid; }
-  [data-panel] { grid-area:1/1; }
-  [data-panel][hidden] { display:block; visibility:hidden; }
-  .steps { display:flex; gap:clamp(12px,4vw,24px); margin:16px 0 28px; border-bottom:1px solid var(--line); }
-  .steps button { padding:12px 2px; color:var(--muted); border-bottom:3px solid transparent; font-weight:600; }
-  .steps button[aria-pressed=true], .steps button:hover { color:var(--accent); border-color:currentColor; }
-  .file { background:var(--editor); border-radius:14px; overflow:hidden; box-shadow:0 24px 50px -25px var(--shadow); transform:translateY(var(--offset,0px)); }
-  .filebar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:1px solid var(--divider); font:13px var(--mono); color:var(--file-label); }
-  .expand { display:none; }
-  .window { max-height:max(73svh,32em); font-size:clamp(12px,1.13vw,15px); overflow:hidden; }
-  .listing { position:relative; transform:translateY(var(--shift,0px)); padding:14px 0; counter-reset:line; }
-  .listing code { display:block; padding-inline:14px; white-space:pre; font:clamp(12px,1.13vw,15px)/1.55 var(--mono); color:var(--code); }
-  .listing code::before { display:inline-block; counter-increment:line; content:counter(line); color:var(--numbers); min-width:2ch; text-align:right; margin-right:2ch; }
-  .listing b { color:var(--bright); font-weight:500; }
-  .block { opacity:.56; padding-block:6px; }
-  [data-active="0"] [data-block="0"],[data-active="1"] [data-block="1"],[data-active="2"] [data-block="2"] { opacity:1; background:var(--highlight); box-shadow:inset 3px 0 var(--bright); }
-  .lifecycle-list { display:none; }
-  .stage { background:radial-gradient(var(--line) .9px,transparent 1px) center/14px 14px; padding:20px 0; }
-  .art { height:min(53svh,43vw,480px); transform:translateY(var(--offset,0px)); }
-  .terminal { margin:40px auto 0; width:fit-content; padding:12px 22px; background:var(--editor); color:var(--code); border-radius:30px; }
-  .terminal span { color:var(--bright); }
-  .adapters { display:grid; grid-template-columns:repeat(4,1fr); margin:40px 0; border-block:1px solid var(--line); }
-  .adapters a { padding:30px 20px; }
-  .adapters a+a { border-left:1px solid var(--line); }
-  .adapters a:hover,.doc:hover { background:var(--surface); text-decoration:none; }
-  .adapters h3 { margin:18px 0 9px; font-size:20px; }
-  .adapters span { font-size:15px; color:var(--accent); }
-  .docs { align-items:start; }
-  .docs .cta { margin-top:30px; }
-  .doc { display:flex; align-items:center; justify-content:space-between; padding:18px 8px; border-bottom:1px solid var(--line); gap:16px; }
-  .doc small { display:block; color:var(--muted); font-size:15px; }
-  @media(prefers-reduced-motion:no-preference) {
-    .listing { transition:transform .65s cubic-bezier(.22,.8,.22,1); }
-    .block { transition:opacity .4s,background .4s; }
-    [data-panel]:not([hidden]) { animation:reveal .45s ease-out; }
-    @keyframes reveal { from { opacity:0; transform:translateY(14px); } }
+  .opening p {
+    margin-inline: auto;
+    max-width: 56ch;
   }
-  @media(max-width:1000px) {
-    .adapters { grid-template-columns:repeat(2,1fr); }
-    .adapters a:nth-child(3) { border-left:0; }
-    .screen { gap:4%; }
-    .window, .listing code { font-size:1.45vw; }
-    .listing code { padding-inline:8px; }
+  .opening strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 0.4em;
+    text-wrap: balance;
   }
-  @media(max-width:760px) {
-    .opening { min-height:calc(100svh - var(--header-height, 84px)); padding:28px 0 72px; }
-    .opening .label { font-size:11px; }
-    .eyebrow-prefix { display:none; }
-    h1 { font-size:clamp(44px,15vw,72px); line-height:.99; }
-    .opening p { font-size:clamp(16px,4.3vw,19px); max-width:36ch; margin-block:26px 30px; }
-    .opening strong { margin-bottom:12px; line-height:1.4; }
-    .install { margin-top:12px; }
-    .screen,.docs { grid-template-columns:minmax(0,1fr); gap:24px; }
-    .screen { min-height:0; padding-block:48px; }
-    .config .screen { touch-action:pan-y pinch-zoom; }
-    .screen,.section { max-width:550px; }
-    .copy h2 { font-size:clamp(35px,9.6vw,48px); }
-    .copy h2 em { display:inline-block; text-wrap:balance; }
-    .copy h3 { line-height:1.25; letter-spacing:-.025em; }
-    .copy p,.copy .note { font-size:16px; margin:12px 0; }
-    .copy .label { margin-bottom:14px; }
-    .steps { display:grid; grid-template-columns:1.25fr 1fr .8fr; padding:4px; margin:24px 0;
-      background:var(--case-heading); border-radius:14px; border:0; gap:2px; }
-    .steps button { min-height:44px; font-size:clamp(13px,3.7vw,16px); padding:0 3px; border:0; border-radius:10px; }
-    .steps button[aria-pressed=true] { color:var(--bg); background:var(--accent); }
-    .filebar { padding:0 16px; min-height:44px; }
-    .file .filebar span { display:none; }
-    .expand { display:block; color:var(--bright); min-height:44px; padding:0 8px; margin-right:-8px; }
-    .window { max-height:none; }
-    .listing { transform:none; padding:10px 0; }
-    .listing code { white-space:pre-wrap; overflow-wrap:anywhere; padding:0 10px 0 5ch;
-      text-indent:-4ch; font-size:clamp(12px,3.35vw,14px); line-height:1.55; }
-    .listing code::before { text-indent:0; }
-    .block { opacity:1; }
-    .file:has(.expand[aria-expanded=false]) :where(.block) { display:none; }
-    [data-active="0"] .file [data-block="0"],[data-active="1"] .file [data-block="1"],
-    [data-active="2"] .file [data-block="2"] { display:block; }
-    .copy,.file { transform:none; }
+  .next {
+    position: absolute;
+    bottom: 14px;
+    width: 44px;
+    line-height: 44px;
+    color: var(--accent);
+    font-size: 24px;
   }
-  @media(max-width:760px), (pointer:coarse) and (max-height:500px) and (max-width:960px) {
-    .lifecycle .screen { display:block; max-width:550px; }
-    .stage,.lifecycle .steps,.lifecycle .copy [aria-live] { display:none; }
-    .lifecycle-list { display:block; list-style:none; padding:0; margin:30px 0 24px; }
-    .lifecycle-list li { position:relative; padding-left:24px; }
-    .lifecycle-list li:not(:last-child) { padding-bottom:34px; }
+  .next:hover {
+    text-decoration: none;
+  }
+  .row {
+    justify-content: center;
+    gap: 12px;
+  }
+  .cta,
+  .outline {
+    border-radius: 40px;
+    min-width: 146px;
+    padding: 13px 23px;
+    border: 1px solid var(--ink);
+  }
+  .cta {
+    background: var(--ink);
+  }
+  .outline:hover,
+  .cta:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+  }
+  .install {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    margin-top: 20px;
+    position: relative;
+    color: var(--muted);
+  }
+  .install code {
+    font-size: clamp(10px, 2.6vw, 13px);
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+  .install button {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    width: 40px;
+    height: 44px;
+    flex: none;
+  }
+  .install [role='status'] {
+    position: absolute;
+    width: 100%;
+    top: 95%;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .story {
+    border-top: 1px solid var(--line);
+  }
+  .config {
+    background: var(--surface);
+  }
+  .story.pinned {
+    height: 244svh;
+  }
+  .screen,
+  .docs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7%;
+    align-items: center;
+  }
+  .screen {
+    min-height: 100svh;
+    padding-block: 5svh;
+  }
+  .pinned .screen {
+    position: sticky;
+    top: 0;
+  }
+  .copy {
+    transform: translateY(calc(-0.65 * var(--offset, 0px)));
+  }
+  .copy p {
+    font-size: clamp(16px, 1.45vw, 20px);
+    margin: 16px 0 22px;
+    max-width: 44ch;
+  }
+  .copy .note {
+    font-size: 16px;
+    padding-left: 16px;
+    border-left: 2px solid var(--accent);
+  }
+  .copy a {
+    font-weight: 600;
+  }
+  .copy [aria-live] {
+    display: grid;
+  }
+  [data-panel] {
+    grid-area: 1/1;
+  }
+  [data-panel][hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .steps {
+    display: flex;
+    gap: clamp(12px, 4vw, 24px);
+    margin: 16px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .steps button {
+    padding: 12px 2px;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+  }
+  .steps button[aria-pressed='true'],
+  .steps button:hover {
+    color: var(--accent);
+    border-color: currentColor;
+  }
+  .file {
+    background: var(--editor);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 50px -25px var(--shadow);
+    transform: translateY(var(--offset, 0px));
+  }
+  .filebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--divider);
+    font: 13px var(--mono);
+    color: var(--file-label);
+  }
+  .expand {
+    display: none;
+  }
+  .window {
+    max-height: max(73svh, 32em);
+    font-size: clamp(12px, 1.13vw, 15px);
+    overflow: hidden;
+  }
+  .listing {
+    position: relative;
+    transform: translateY(var(--shift, 0px));
+    padding: 14px 0;
+    counter-reset: line;
+  }
+  .listing code {
+    display: block;
+    padding-inline: 14px;
+    white-space: pre;
+    font: clamp(12px, 1.13vw, 15px)/1.55 var(--mono);
+    color: var(--code);
+  }
+  .listing code::before {
+    display: inline-block;
+    counter-increment: line;
+    content: counter(line);
+    color: var(--numbers);
+    min-width: 2ch;
+    text-align: right;
+    margin-right: 2ch;
+  }
+  .listing b {
+    color: var(--bright);
+    font-weight: 500;
+  }
+  .block {
+    opacity: 0.56;
+    padding-block: 6px;
+  }
+  [data-active='0'] [data-block='0'],
+  [data-active='1'] [data-block='1'],
+  [data-active='2'] [data-block='2'] {
+    opacity: 1;
+    background: var(--highlight);
+    box-shadow: inset 3px 0 var(--bright);
+  }
+  .lifecycle-list {
+    display: none;
+  }
+  .stage {
+    background: radial-gradient(var(--line) 0.9px, transparent 1px) center/14px 14px;
+    padding: 20px 0;
+  }
+  .art {
+    height: min(53svh, 43vw, 480px);
+    transform: translateY(var(--offset, 0px));
+  }
+  .terminal {
+    margin: 40px auto 0;
+    width: fit-content;
+    padding: 12px 22px;
+    background: var(--editor);
+    color: var(--code);
+    border-radius: 30px;
+  }
+  .terminal span {
+    color: var(--bright);
+  }
+  .adapters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 40px 0;
+    border-block: 1px solid var(--line);
+  }
+  .adapters a {
+    padding: 30px 20px;
+  }
+  .adapters a + a {
+    border-left: 1px solid var(--line);
+  }
+  .adapters a:hover,
+  .doc:hover {
+    background: var(--surface);
+    text-decoration: none;
+  }
+  .adapters h3 {
+    margin: 18px 0 9px;
+    font-size: 20px;
+  }
+  .adapters span {
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .docs {
+    align-items: start;
+  }
+  .docs .cta {
+    margin-top: 30px;
+  }
+  .doc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 8px;
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+  }
+  .doc small {
+    display: block;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .listing {
+      transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.22, 1);
+    }
+    .block {
+      transition:
+        opacity 0.4s,
+        background 0.4s;
+    }
+    [data-panel]:not([hidden]) {
+      animation: reveal 0.45s ease-out;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+    }
+  }
+  @media (max-width: 1000px) {
+    .adapters {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .adapters a:nth-child(3) {
+      border-left: 0;
+    }
+    .screen {
+      gap: 4%;
+    }
+    .window,
+    .listing code {
+      font-size: 1.45vw;
+    }
+    .listing code {
+      padding-inline: 8px;
+    }
+  }
+  @media (max-width: 760px) {
+    .opening {
+      min-height: calc(100svh - var(--header-height, 84px));
+      padding: 28px 0 72px;
+    }
+    .opening .label {
+      font-size: 11px;
+    }
+    .eyebrow-prefix {
+      display: none;
+    }
+    h1 {
+      font-size: clamp(44px, 15vw, 72px);
+      line-height: 0.99;
+    }
+    .opening p {
+      font-size: clamp(16px, 4.3vw, 19px);
+      max-width: 36ch;
+      margin-block: 26px 30px;
+    }
+    .opening strong {
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .install {
+      margin-top: 12px;
+    }
+    .screen,
+    .docs {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .screen {
+      min-height: 0;
+      padding-block: 48px;
+    }
+    .config .screen {
+      touch-action: pan-y pinch-zoom;
+    }
+    .screen,
+    .section {
+      max-width: 550px;
+    }
+    .copy h2 {
+      font-size: clamp(35px, 9.6vw, 48px);
+    }
+    .copy h2 em {
+      display: inline-block;
+      text-wrap: balance;
+    }
+    .copy h3 {
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+    .copy p,
+    .copy .note {
+      font-size: 16px;
+      margin: 12px 0;
+    }
+    .copy .label {
+      margin-bottom: 14px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.8fr;
+      padding: 4px;
+      margin: 24px 0;
+      background: var(--case-heading);
+      border-radius: 14px;
+      border: 0;
+      gap: 2px;
+    }
+    .steps button {
+      min-height: 44px;
+      font-size: clamp(13px, 3.7vw, 16px);
+      padding: 0 3px;
+      border: 0;
+      border-radius: 10px;
+    }
+    .steps button[aria-pressed='true'] {
+      color: var(--bg);
+      background: var(--accent);
+    }
+    .filebar {
+      padding: 0 16px;
+      min-height: 44px;
+    }
+    .file .filebar span {
+      display: none;
+    }
+    .expand {
+      display: block;
+      color: var(--bright);
+      min-height: 44px;
+      padding: 0 8px;
+      margin-right: -8px;
+    }
+    .window {
+      max-height: none;
+    }
+    .listing {
+      transform: none;
+      padding: 10px 0;
+    }
+    .listing code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 0 10px 0 5ch;
+      text-indent: -4ch;
+      font-size: clamp(12px, 3.35vw, 14px);
+      line-height: 1.55;
+    }
+    .listing code::before {
+      text-indent: 0;
+    }
+    .block {
+      opacity: 1;
+    }
+    .file:has(.expand[aria-expanded='false']) :where(.block) {
+      display: none;
+    }
+    [data-active='0'] .file [data-block='0'],
+    [data-active='1'] .file [data-block='1'],
+    [data-active='2'] .file [data-block='2'] {
+      display: block;
+    }
+    .copy,
+    .file {
+      transform: none;
+    }
+  }
+  @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) and (max-width: 960px) {
+    .lifecycle .screen {
+      display: block;
+      max-width: 550px;
+    }
+    .stage,
+    .lifecycle .steps,
+    .lifecycle .copy [aria-live] {
+      display: none;
+    }
+    .lifecycle-list {
+      display: block;
+      list-style: none;
+      padding: 0;
+      margin: 30px 0 24px;
+    }
+    .lifecycle-list li {
+      position: relative;
+      padding-left: 24px;
+    }
+    .lifecycle-list li:not(:last-child) {
+      padding-bottom: 34px;
+    }
     .lifecycle-list li:not(:last-child)::before {
-      content:''; position:absolute; left:5px; top:17px; bottom:-17px; width:1px; background:var(--line);
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 17px;
+      bottom: -17px;
+      width: 1px;
+      background: var(--line);
     }
     .lifecycle-list li::after {
-      content:''; position:absolute; left:0; top:11px; width:11px; height:11px;
-      border-radius:50%; border:2px solid var(--accent); background:var(--bg);
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--bg);
     }
-    .lifecycle-list li:first-child::after { background:var(--accent); }
-    .lifecycle-list h2 { font-size:clamp(30px,8.5vw,36px); }
-    .lifecycle-list p { margin:0; font-size:16px; }
-    .terminal { width:100%; margin:14px 0 12px; padding:10px 12px; border-radius:10px; }
-    .terminal code { font-size:clamp(12px,3.4vw,14px); overflow-wrap:anywhere; }
-    .section { padding-block:48px; }
-    .docs .cta { margin-top:20px; }
-    .doc { min-height:72px; padding-inline:0; }
+    .lifecycle-list li:first-child::after {
+      background: var(--accent);
+    }
+    .lifecycle-list h2 {
+      font-size: clamp(30px, 8.5vw, 36px);
+    }
+    .lifecycle-list p {
+      margin: 0;
+      font-size: 16px;
+    }
+    .terminal {
+      width: 100%;
+      margin: 14px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .terminal code {
+      font-size: clamp(12px, 3.4vw, 14px);
+      overflow-wrap: anywhere;
+    }
+    .section {
+      padding-block: 48px;
+    }
+    .docs .cta {
+      margin-top: 20px;
+    }
+    .doc {
+      min-height: 72px;
+      padding-inline: 0;
+    }
   }
-  @media(max-width:520px) {
-    .row { width:100%; display:grid; grid-template-columns:1.1fr 1fr; max-width:370px; gap:10px; }
-    .opening .row a { min-width:0; padding:14px 4px; }
-    .adapters { grid-template-columns:1fr; }
-    .adapters a+a { border-left:0; border-top:1px solid var(--line); }
-    .adapters a { padding:20px 0; display:grid; grid-template-columns:60px 1fr; column-gap:10px; }
-    .adapters h3 { margin:0; }
-    .adapters p { grid-column:2; }
-    .adapters :global(svg) { grid-row:span 2; }
-    .cta,.outline { min-width:0; padding:12px 19px; }
+  @media (max-width: 520px) {
+    .row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      max-width: 370px;
+      gap: 10px;
+    }
+    .opening .row a {
+      min-width: 0;
+      padding: 14px 4px;
+    }
+    .adapters {
+      grid-template-columns: 1fr;
+    }
+    .adapters a + a {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .adapters a {
+      padding: 20px 0;
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      column-gap: 10px;
+    }
+    .adapters h3 {
+      margin: 0;
+    }
+    .adapters p {
+      grid-column: 2;
+    }
+    .adapters :global(svg) {
+      grid-row: span 2;
+    }
+    .cta,
+    .outline {
+      min-width: 0;
+      padding: 12px 19px;
+    }
   }
-  @media(max-width:520px) and (max-height:680px) {
-    .opening { padding:16px 0 48px; }
-    h1 { font-size:clamp(38px,8.2svh,14vw); }
-    .opening p { margin-block:16px 20px; line-height:1.4; }
-    .opening .label { margin-bottom:14px; }
-    .next { bottom:2px; }
+  @media (max-width: 520px) and (max-height: 680px) {
+    .opening {
+      padding: 16px 0 48px;
+    }
+    h1 {
+      font-size: clamp(38px, 8.2svh, 14vw);
+    }
+    .opening p {
+      margin-block: 16px 20px;
+      line-height: 1.4;
+    }
+    .opening .label {
+      margin-bottom: 14px;
+    }
+    .next {
+      bottom: 2px;
+    }
   }
-  @media(max-height:570px), (prefers-reduced-motion:reduce) {
-    .screen { min-height:0; padding-block:52px; }
-    .window { max-height:none; }
-    .art { min-height:225px; }
+  @media (max-height: 570px), (prefers-reduced-motion: reduce) {
+    .screen {
+      min-height: 0;
+      padding-block: 52px;
+    }
+    .window {
+      max-height: none;
+    }
+    .art {
+      min-height: 225px;
+    }
   }
 </style>
