@@ -1,70 +1,108 @@
 ---
-const arrow = 'M-39 103Q-39 112-29 112H29Q39 112 39 103V6H99Q113 6 104-6L9-113Q0-123-9-113L-104-6Q-113 6-99 6H-39Z';
-const lens = 'M-25-118a93 93 0 1 0 0 186a93 93 0 1 0 0-186M-25-80a55 55 0 1 0 0 110a55 55 0 1 0 0-110';
+const arrow =
+  'M-39 103Q-39 112-29 112H29Q39 112 39 103V6H99Q113 6 104-6L9-113Q0-123-9-113L-104-6Q-113 6-99 6H-39Z';
+const lens =
+  'M-25-118a93 93 0 1 0 0 186a93 93 0 1 0 0-186M-25-80a55 55 0 1 0 0 110a55 55 0 1 0 0-110';
 const handle = 'M20 47L86 113Q96 123 106 113L118 101Q126 93 116 83L49 17Z';
 ---
+
 <svg viewBox="-214 -180 428 372" aria-hidden="true">
   <defs>
     <linearGradient id="face" x1=".2" y1="0" x2=".72" y2="1">
-      <stop stop-color="var(--face-top)"/>
-      <stop offset=".38" stop-color="var(--face-mid)"/>
-      <stop offset="1" stop-color="var(--face-base)"/>
+      <stop stop-color="var(--face-top)"></stop>
+      <stop offset=".38" stop-color="var(--face-mid)"></stop>
+      <stop offset="1" stop-color="var(--face-base)"></stop>
     </linearGradient>
     <linearGradient id="edge" x2=".1" y2="1">
-      <stop stop-color="var(--edge-top)"/>
-      <stop offset=".32" stop-color="var(--edge-base)"/>
-      <stop offset=".54" stop-color="var(--edge-shade)"/>
-      <stop offset=".6" stop-color="var(--edge-glint)"/>
-      <stop offset=".93" stop-color="var(--edge-dark)"/>
-      <stop offset="1" stop-color="var(--edge-bottom)"/>
+      <stop stop-color="var(--edge-top)"></stop>
+      <stop offset=".32" stop-color="var(--edge-base)"></stop>
+      <stop offset=".54" stop-color="var(--edge-shade)"></stop>
+      <stop offset=".6" stop-color="var(--edge-glint)"></stop>
+      <stop offset=".93" stop-color="var(--edge-dark)"></stop>
+      <stop offset="1" stop-color="var(--edge-bottom)"></stop>
     </linearGradient>
     <linearGradient id="rim" x2="0" y2="1">
-      <stop stop-color="var(--rim-top)"/>
-      <stop offset=".55" stop-color="var(--rim-mid)"/>
-      <stop offset="1" stop-color="var(--rim-base)"/>
+      <stop stop-color="var(--rim-top)"></stop>
+      <stop offset=".55" stop-color="var(--rim-mid)"></stop>
+      <stop offset="1" stop-color="var(--rim-base)"></stop>
     </linearGradient>
     <linearGradient id="glass" x2="1" y2="1">
-      <stop stop-color="#edfaff"/>
-      <stop offset=".32" stop-color="#abcdd4" stop-opacity=".6"/>
-      <stop offset=".34" stop-color="#fff" stop-opacity=".7"/>
-      <stop offset=".58" stop-color="#fff" stop-opacity=".1"/>
-      <stop offset=".98" stop-color="#90a5a7" stop-opacity=".75"/>
+      <stop stop-color="#edfaff"></stop>
+      <stop offset=".32" stop-color="#abcdd4" stop-opacity=".6"></stop>
+      <stop offset=".34" stop-color="#fff" stop-opacity=".7"></stop>
+      <stop offset=".58" stop-color="#fff" stop-opacity=".1"></stop>
+      <stop offset=".98" stop-color="#90a5a7" stop-opacity=".75"></stop>
     </linearGradient>
     <radialGradient id="shadow">
-      <stop stop-color="var(--shadow-start)" stop-opacity=".38"/>
-      <stop offset="1" stop-color="var(--shadow-end)" stop-opacity="0"/>
+      <stop stop-color="var(--shadow-start)" stop-opacity=".38"></stop>
+      <stop offset="1" stop-color="var(--shadow-end)" stop-opacity="0"></stop>
     </radialGradient>
-    <g id="arrow"><path d={arrow}/></g>
-    <g id="search"><path d={handle}/><path d={lens} fill-rule="evenodd"/></g>
+    <g id="arrow"><path d={arrow}></path></g>
+    <g id="search"><path d={handle}></path><path d={lens} fill-rule="evenodd"></path></g>
   </defs>
-  <ellipse cy="150" rx="138" ry="20" fill="url(#shadow)"/>
+  <ellipse cy="150" rx="138" ry="20" fill="url(#shadow)"></ellipse>
   <g fill="none" stroke="var(--art)" stroke-opacity=".37">
-    <ellipse cy="150" rx="157" ry="25"/>
-    <ellipse cy="150" rx="180" ry="31" stroke-dasharray="2 6"/>
-    <path d="M-200 150h30m340 0h30M0-169v18M-4-160h8"/>
+    <ellipse cy="150" rx="157" ry="25"></ellipse>
+    <ellipse cy="150" rx="180" ry="31" stroke-dasharray="2 6"></ellipse>
+    <path d="M-200 150h30m340 0h30M0-169v18M-4-160h8"></path>
   </g>
-  {['arrow','search','arrow'].map((shape,i)=>(
-    <g class="solid" data-shape={i}>
-      <g transform="translate(13 -20) skewY(-10) scale(.91 1)" stroke-linejoin="round">
-        {Array.from({length:27},(_,n)=>(
-          <use href={'#'+shape} transform={`translate(${n-27} ${(27-n)*.47}) rotate(${i===2?180:0})`} fill="url(#edge)" stroke="url(#edge)" stroke-width="2"/>
-        ))}
-        {i===1 && <circle cx="-25" cy="-25" r="56" fill="url(#glass)"/>}
-        <use href={'#'+shape} transform={i===2?'rotate(180)':undefined} fill="url(#face)" stroke="url(#rim)" stroke-width="3"/>
+  {
+    ['arrow', 'search', 'arrow'].map((shape, i) => (
+      <g class="solid" data-shape={i}>
+        <g transform="translate(13 -20) skewY(-10) scale(.91 1)" stroke-linejoin="round">
+          {Array.from({ length: 27 }, (_, n) => (
+            <use
+              href={'#' + shape}
+              transform={`translate(${n - 27} ${(27 - n) * 0.47}) rotate(${i === 2 ? 180 : 0})`}
+              fill="url(#edge)"
+              stroke="url(#edge)"
+              stroke-width="2"
+            />
+          ))}
+          {i === 1 && <circle cx="-25" cy="-25" r="56" fill="url(#glass)" />}
+          <use
+            href={'#' + shape}
+            transform={i === 2 ? 'rotate(180)' : undefined}
+            fill="url(#face)"
+            stroke="url(#rim)"
+            stroke-width="3"
+          />
+        </g>
       </g>
-    </g>
-  ))}
+    ))
+  }
 </svg>
 <style>
-  svg { display:block; width:100%; height:100%; overflow:visible; }
-  .solid { transform-box:fill-box; transform-origin:center; opacity:0; transform:perspective(620px) rotateY(90deg) scale(.8); }
-  :global([data-active="0"]) [data-shape="0"],
-  :global([data-active="1"]) [data-shape="1"],
-  :global([data-active="2"]) [data-shape="2"] { opacity:1; transform:perspective(620px) rotateY(0); }
-  @media(prefers-reduced-motion:no-preference) {
-    .solid { transition:opacity .22s, transform .32s ease-in; }
-    :global([data-active="0"]) [data-shape="0"],
-    :global([data-active="1"]) [data-shape="1"],
-    :global([data-active="2"]) [data-shape="2"] { transition:opacity .22s .18s, transform .42s .16s ease-out; }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .solid {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    transform: perspective(620px) rotateY(90deg) scale(0.8);
+  }
+  :global([data-active='0']) [data-shape='0'],
+  :global([data-active='1']) [data-shape='1'],
+  :global([data-active='2']) [data-shape='2'] {
+    opacity: 1;
+    transform: perspective(620px) rotateY(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .solid {
+      transition:
+        opacity 0.22s,
+        transform 0.32s ease-in;
+    }
+    :global([data-active='0']) [data-shape='0'],
+    :global([data-active='1']) [data-shape='1'],
+    :global([data-active='2']) [data-shape='2'] {
+      transition:
+        opacity 0.22s 0.18s,
+        transform 0.42s 0.16s ease-out;
+    }
   }
 </style>

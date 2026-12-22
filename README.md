@@ -117,11 +117,7 @@ npm run dev
 
 ## Development
 
-Run the Go test suite:
-
-```sh
-go test ./...
-```
+Run `make help` to list contributor commands. Use `make go-check` for Go formatting, vet and tests. For the full suite, select the Node.js version in `docs/.nvmrc`, run `make setup`, then `make check`.
 
 Smoke tests live in `tests/`. Some require local tools or cloud credentials and are opt-in.
 

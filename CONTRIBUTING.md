@@ -14,30 +14,29 @@ ork is an alpha-stage project. Contributions are welcome, but lifecycle and mani
 Requirements:
 
 - Go as declared in `go.mod`
-- Node.js 20 or newer for the documentation site
+- Node.js as declared in `docs/.nvmrc` for the documentation site
 - Adapter-specific CLIs only when running their smoke tests
 
-Run the Go test suite:
+Run `make help` at the repository root to list the commands. The Makefile uses GNU Make and Bash. Go development works without Node.js.
 
 ```sh
-go test ./...
+make go-check           # Check formatting, run go vet and test all packages
+make build              # Build bin/ork
+make run ARGS="--help"  # Run the CLI from source
+make test-race          # Run tests with the race detector
 ```
 
-Build the CLI:
+For site development, select the Node.js version in `docs/.nvmrc` first.
 
 ```sh
-go build -o bin/ork ./cmd/ork
+make docs-install       # Install dependencies from the lockfile
+make docs-dev           # Start Astro
+make docs-check         # Run ESLint, check formatting and build the site
 ```
 
-Build the documentation:
+To work across both projects, run `make setup` once, then `make check` before opening a pull request. Use `make fmt` to apply formatting or `make go-fmt` and `make docs-fmt` separately. Prettier covers Astro, TypeScript, JavaScript and CSS. It leaves Markdown content and example manifests alone.
 
-```sh
-cd docs
-npm install
-npm run build
-```
-
-Smoke tests live under `tests/`. They may require Docker, Terraform, AWS credentials, or other external tools and should be run only when relevant to the change.
+`make smoke` runs the local script adapter smoke test. Other smoke tests live under `tests/`. They may require Docker, Terraform, AWS credentials, or other external tools and should be run only when relevant to the change.
 
 ## Change guidelines
 

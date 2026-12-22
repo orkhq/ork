@@ -8,27 +8,50 @@ interface Props {
 const { id, files } = Astro.props;
 const entries = Object.entries(files);
 ---
+
 <div class="editor" data-editor>
   <div class="bar">
     <div role="tablist" aria-label="Example files">
-      {entries.map(([name], i) => (
-        <button type="button" role="tab" id={id+'-tab-'+i} aria-controls={id+'-file-'+i}
-          aria-selected={i===0} tabindex={i===0 ? 0 : -1}>
-          <span aria-hidden="true" class:list={{shell:name.endsWith('.sh')}}>{name.endsWith('.sh') ? '>_' : 'Y'}</span>
-          {name}
-        </button>
-      ))}
+      {
+        entries.map(([name], i) => (
+          <button
+            type="button"
+            role="tab"
+            id={id + '-tab-' + i}
+            aria-controls={id + '-file-' + i}
+            aria-selected={i === 0}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <span aria-hidden="true" class:list={{ shell: name.endsWith('.sh') }}>
+              {name.endsWith('.sh') ? '>_' : 'Y'}
+            </span>
+            {name}
+          </button>
+        ))
+      }
     </div>
     <button type="button" class="copy" aria-live="polite" title="Copy active file">Copy</button>
   </div>
-  {entries.map(([name, code], i) => (
-    <div role="tabpanel" id={id+'-file-'+i} aria-labelledby={id+'-tab-'+i} hidden={i!==0}>
-      <Code code={code} themes={{light:'github-light',dark:'github-dark'}} defaultColor="light"  lang={name.endsWith('.sh') ? 'bash' : 'yaml'} />
-    </div>
-  ))}
+  {
+    entries.map(([name, code], i) => (
+      <div
+        role="tabpanel"
+        id={id + '-file-' + i}
+        aria-labelledby={id + '-tab-' + i}
+        hidden={i !== 0}
+      >
+        <Code
+          code={code}
+          themes={{ light: 'github-light', dark: 'github-dark' }}
+          defaultColor="light"
+          lang={name.endsWith('.sh') ? 'bash' : 'yaml'}
+        />
+      </div>
+    ))
+  }
 </div>
 <script>
-  document.querySelectorAll<HTMLElement>('[data-editor]').forEach(editor => {
+  document.querySelectorAll<HTMLElement>('[data-editor]').forEach((editor) => {
     const tabs = Array.from(editor.querySelectorAll<HTMLButtonElement>('[role=tab]'));
     const panels = editor.querySelectorAll<HTMLElement>('[role=tabpanel]');
     const copy = editor.querySelector<HTMLButtonElement>('.copy')!;
@@ -43,15 +66,18 @@ const entries = Object.entries(files);
         tab.tabIndex = i === active ? 0 : -1;
         panels[i].hidden = i !== active;
       });
-      tabs[index].focus({preventScroll:true});
-      tabs[index].scrollIntoView({block:'nearest', inline:'nearest'});
+      tabs[index].focus({ preventScroll: true });
+      tabs[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(i));
-      tab.addEventListener('keydown', event => {
+      tab.addEventListener('keydown', (event) => {
         const last = tabs.length - 1;
-        const keys: Record<string,number> = {
-          Home:0, End:last, ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+last)%tabs.length,
+        const keys: Record<string, number> = {
+          Home: 0,
+          End: last,
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i + last) % tabs.length,
         };
         if (!(event.key in keys)) return;
         event.preventDefault();
@@ -72,29 +98,97 @@ const entries = Object.entries(files);
       if (active !== index) return;
       copy.textContent = status;
       clearTimeout(timer);
-      timer = window.setTimeout(() => copy.textContent = 'Copy', 1800);
+      timer = window.setTimeout(() => (copy.textContent = 'Copy'), 1800);
     });
   });
 </script>
 <style>
-  .editor { --paper:var(--editor-paper); background:var(--paper); border:1px solid var(--editor-border); border-radius:10px; overflow:hidden; margin:18px 0; }
-  .bar { display:flex; background:var(--editor-tabs); box-shadow:inset 0 -1px var(--editor-border); }
-  [role=tablist] { display:flex; flex:1; overflow-x:auto; scrollbar-width:thin; }
-  button { font:13px var(--mono); white-space:nowrap; padding:13px 16px; }
-  button:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
-  [role=tab] { color:var(--muted); border-right:1px solid var(--editor-border); }
-  [role=tab]:hover { background:var(--case-panel); }
-  [aria-selected=true] { background:var(--paper); color:var(--ink); box-shadow:inset 0 2px var(--accent); }
-  span { margin-right:7px; color:var(--accent); font-weight:bold; }
-  .shell { color:var(--accent); }
-  :global([data-theme="dark"]) .editor :global(pre span) { color:var(--shiki-dark) !important; }
-  .copy { color:var(--accent); font-weight:600; border-left:1px solid var(--editor-border); }
-  .copy:hover { text-decoration:underline; }
-  .editor :global(pre) { height:clamp(240px,45vh,430px); background:transparent !important; padding:16px 18px 16px 0; white-space:pre; overflow:auto; counter-reset:line; }
-  .editor :global(.line)::before { counter-increment:line; content:counter(line); display:inline-block; width:3ch; margin:0 16px 0 8px; text-align:right; color:var(--editor-numbers); user-select:none; }
-  @media(max-width:600px) {
-    button { padding:12px 10px; }
-    .editor :global(code) { font-size:12px; }
-    .editor :global(.line)::before { margin:0 10px 0 0; }
+  .editor {
+    --paper: var(--editor-paper);
+    background: var(--paper);
+    border: 1px solid var(--editor-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0;
+  }
+  .bar {
+    display: flex;
+    background: var(--editor-tabs);
+    box-shadow: inset 0 -1px var(--editor-border);
+  }
+  [role='tablist'] {
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  button {
+    font: 13px var(--mono);
+    white-space: nowrap;
+    padding: 13px 16px;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+  [role='tab'] {
+    color: var(--muted);
+    border-right: 1px solid var(--editor-border);
+  }
+  [role='tab']:hover {
+    background: var(--case-panel);
+  }
+  [aria-selected='true'] {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: inset 0 2px var(--accent);
+  }
+  span {
+    margin-right: 7px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .shell {
+    color: var(--accent);
+  }
+  :global([data-theme='dark']) .editor :global(pre span) {
+    color: var(--shiki-dark) !important;
+  }
+  .copy {
+    color: var(--accent);
+    font-weight: 600;
+    border-left: 1px solid var(--editor-border);
+  }
+  .copy:hover {
+    text-decoration: underline;
+  }
+  .editor :global(pre) {
+    height: clamp(240px, 45vh, 430px);
+    background: transparent !important;
+    padding: 16px 18px 16px 0;
+    white-space: pre;
+    overflow: auto;
+    counter-reset: line;
+  }
+  .editor :global(.line)::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 3ch;
+    margin: 0 16px 0 8px;
+    text-align: right;
+    color: var(--editor-numbers);
+    user-select: none;
+  }
+  @media (max-width: 600px) {
+    button {
+      padding: 12px 10px;
+    }
+    .editor :global(code) {
+      font-size: 12px;
+    }
+    .editor :global(.line)::before {
+      margin: 0 10px 0 0;
+    }
   }
 </style>

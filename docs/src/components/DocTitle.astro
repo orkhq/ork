@@ -3,20 +3,29 @@ import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
 const { entry, hasSidebar } = Astro.locals.starlightRoute;
 const section = entry.id.split('/')[0].replaceAll('-', ' ');
 ---
-{hasSidebar && (
-  <div class="section">
-    <a href="/getting-started/introduction/">Docs</a> / {section}
-  </div>
-)}
+
+{
+  hasSidebar && (
+    <div class="section">
+      <a href="/getting-started/introduction/">Docs</a> / {section}
+    </div>
+  )
+}
 {entry.id !== '' && <PageTitle />}
 <style>
   .section {
     color: var(--ork-muted);
-    font: 600 .75rem/1.5 var(--sl-font-mono);
-    letter-spacing: .07em;
+    font: 600 0.75rem/1.5 var(--sl-font-mono);
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    margin: 1rem 0 .9rem;
+    margin: 1rem 0 0.9rem;
   }
-  a { color: var(--ork-accent); text-decoration: none; margin-right: .4rem; }
-  a:hover { text-decoration: underline; }
+  a {
+    color: var(--ork-accent);
+    text-decoration: none;
+    margin-right: 0.4rem;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
 </style>

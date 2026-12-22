@@ -2,7 +2,12 @@
 import ExampleEditor from './ExampleEditor.astro';
 import { workflowFiles } from './workflowFiles';
 
-type Component = [runner: 'local', name: string, adapter: 'script' | 'docker-compose', config: string];
+type Component = [
+  runner: 'local',
+  name: string,
+  adapter: 'script' | 'docker-compose',
+  config: string,
+];
 
 type Workflow = {
   title: string;
@@ -19,74 +24,151 @@ type Workflow = {
   | { slug: Exclude<keyof typeof workflowFiles, 'preview'>; components: Component[] }
 );
 
-const database: Component = ['local', 'db', 'docker-compose', 'source:\n  files:\n    compose.yml: ./db.yml'];
+const database: Component = [
+  'local',
+  'db',
+  'docker-compose',
+  'source:\n  files:\n    compose.yml: ./db.yml',
+];
 
 const workflows: Workflow[] = [
   {
-    slug: 'preview', title: 'PR previews', id: 'pr-128',
+    slug: 'preview',
+    title: 'PR previews',
+    id: 'pr-128',
     json: true,
     heading: 'Review changes side by side.',
     steps: [
-      ['Deploy the branch', 'Have CI start the tagged checkout image on the preview host. The check script tests the health and checkout endpoints.'],
-      ['Share the preview', 'Read the published web port from saved outputs. Once the checks pass, have CI route a preview URL to that port and post it on the pull request.'],
-      ['Close the pull request', 'Remove the route, then tear down this branch’s environment using the original manifest.'],
+      [
+        'Deploy the branch',
+        'Have CI start the tagged checkout image on the preview host. The check script tests the health and checkout endpoints.',
+      ],
+      [
+        'Share the preview',
+        'Read the published web port from saved outputs. Once the checks pass, have CI route a preview URL to that port and post it on the pull request.',
+      ],
+      [
+        'Close the pull request',
+        'Remove the route, then tear down this branch’s environment using the original manifest.',
+      ],
     ],
-    scenario: 'Two branches change the checkout flow. Each gets a separate URL so reviewers can compare both versions side by side.',
+    scenario:
+      'Two branches change the checkout flow. Each gets a separate URL so reviewers can compare both versions side by side.',
     guide: '/guides/ci-environments/#github-actions-example-pr-previews',
     guideLabel: 'Explore the GitHub Actions example',
-    needs: 'This proof of concept assumes a prebuilt image, an SSH host and S3 state. Adapt the image, checks and deployment settings to your stack.',
+    needs:
+      'This proof of concept assumes a prebuilt image, an SSH host and S3 state. Adapt the image, checks and deployment settings to your stack.',
   },
   {
-    slug: 'demo', title: 'Demos', id: 'demo-17',
+    slug: 'demo',
+    title: 'Demos',
+    id: 'demo-17',
     json: true,
     heading: 'A fresh demo, every time.',
     steps: [
-      ['Set the scene', 'Start a fresh help desk and seed it with sample tickets for the walkthrough.'],
-      ['Open the inbox', 'Check that the seed step succeeded. Find the published desk port in the saved outputs and open the app to verify the tickets.'],
-      ['Reset for the next session', 'Save any feedback. Tear down the demo and its ticket volume, then use a new environment for the next audience.'],
+      [
+        'Set the scene',
+        'Start a fresh help desk and seed it with sample tickets for the walkthrough.',
+      ],
+      [
+        'Open the inbox',
+        'Check that the seed step succeeded. Find the published desk port in the saved outputs and open the app to verify the tickets.',
+      ],
+      [
+        'Reset for the next session',
+        'Save any feedback. Tear down the demo and its ticket volume, then use a new environment for the next audience.',
+      ],
     ],
-    scenario: 'A sales team shows how to clear a support backlog. Even if one audience closes every ticket, the next session starts with a full inbox.',
+    scenario:
+      'A sales team shows how to clear a support backlog. Even if one audience closes every ticket, the next session starts with a full inbox.',
     components: [
-      ['local','desk','docker-compose','source:\n  files:\n    compose.yml: ./demo.yml'],
-      ['local','seed','script','depends_on: [desk]\nenv:\n  PORT: "${desk.outputs._meta.ports.services.desk.80}"\nsource:\n  files:\n    seed.sh: ./seed.sh'],
+      ['local', 'desk', 'docker-compose', 'source:\n  files:\n    compose.yml: ./demo.yml'],
+      [
+        'local',
+        'seed',
+        'script',
+        'depends_on: [desk]\nenv:\n  PORT: "${desk.outputs._meta.ports.services.desk.80}"\nsource:\n  files:\n    seed.sh: ./seed.sh',
+      ],
     ],
-    guide:'/guides/docker-compose/',
-    needs: 'Use your own demo image and adapt the health check and ticket API to your app. The sample stores tickets in a disposable volume.',
+    guide: '/guides/docker-compose/',
+    needs:
+      'Use your own demo image and adapt the health check and ticket API to your app. The sample stores tickets in a disposable volume.',
   },
   {
-    slug: 'agents', title: 'AI & agent work', id: 'agent-315',
+    slug: 'agents',
+    title: 'AI & agent work',
+    id: 'agent-315',
     json: true,
     heading: 'Run agents in parallel without sharing test data.',
     steps: [
-      ['Give each task a database', 'Start Postgres on each assigned worker and load the same fixtures for both agents.'],
-      ['Connect the test suite', 'Read the assigned database port from the db component’s outputs. Run the agent’s tests against that port on its worker.'],
-      ['Keep the patch', 'Save the patch and test results outside the environment. Remove the database before releasing the worker.'],
+      [
+        'Give each task a database',
+        'Start Postgres on each assigned worker and load the same fixtures for both agents.',
+      ],
+      [
+        'Connect the test suite',
+        'Read the assigned database port from the db component’s outputs. Run the agent’s tests against that port on its worker.',
+      ],
+      [
+        'Keep the patch',
+        'Save the patch and test results outside the environment. Remove the database before releasing the worker.',
+      ],
     ],
-    scenario: 'Two agents try different fixes for the same bug. Each starts with the same database fixtures and can reset its own copy between test runs.',
+    scenario:
+      'Two agents try different fixes for the same bug. Each starts with the same database fixtures and can reset its own copy between test runs.',
     components: [
       database,
-      ['local', 'seed', 'script', 'depends_on: [db]\nenv:\n  PGPORT: "${db.outputs._meta.ports.services.db.5432}"\nsource:\n  files:\n    seed.sh: ./seed.sh'],
+      [
+        'local',
+        'seed',
+        'script',
+        'depends_on: [db]\nenv:\n  PGPORT: "${db.outputs._meta.ports.services.db.5432}"\nsource:\n  files:\n    seed.sh: ./seed.sh',
+      ],
     ],
-    guide:'/getting-started/skills/',
+    guide: '/getting-started/skills/',
     guideLabel: 'Install the agent skills',
-    needs: 'Install the PostgreSQL client tools and set PGPASSWORD on each worker before running ork.',
+    needs:
+      'Install the PostgreSQL client tools and set PGPASSWORD on each worker before running ork.',
   },
   {
-    slug:'migrations', title:'Migration rehearsals', id:'migration-26',
+    slug: 'migrations',
+    title: 'Migration rehearsals',
+    id: 'migration-26',
     heading: 'Test the migration before it touches production.',
     steps: [
-      ['Rehearse the change', 'Seed a disposable database, count the original rows and run the migration. The verify script checks the joined row count.'],
-      ['Review the result', 'Check the recorded status of the migrate and verify steps. Review timing in the job logs and run your application queries against the new schema.'],
-      ['Repeat from a known dataset', 'Save the results and remove the database. Run the next revision against a fresh copy of the same fixtures.'],
+      [
+        'Rehearse the change',
+        'Seed a disposable database, count the original rows and run the migration. The verify script checks the joined row count.',
+      ],
+      [
+        'Review the result',
+        'Check the recorded status of the migrate and verify steps. Review timing in the job logs and run your application queries against the new schema.',
+      ],
+      [
+        'Repeat from a known dataset',
+        'Save the results and remove the database. Run the next revision against a fresh copy of the same fixtures.',
+      ],
     ],
-    scenario: 'A migration moves email addresses into a contacts table. Rehearse it with duplicate names and missing emails, then check that every customer still has a matching contact.',
-    components:[
+    scenario:
+      'A migration moves email addresses into a contacts table. Rehearse it with duplicate names and missing emails, then check that every customer still has a matching contact.',
+    components: [
       database,
-      ['local','migrate','script','depends_on: [db]\nenv:\n  PGPORT: "${db.outputs._meta.ports.services.db.5432}"\noutputs:\n  - name: rows_before\nsource:\n  files:\n    migrate.sh: ./migrate.sh'],
-      ['local','verify','script','depends_on: [db, migrate]\nenv:\n  PGPORT: "${db.outputs._meta.ports.services.db.5432}"\n  EXPECTED: "${migrate.outputs.rows_before}"\nsource:\n  files:\n    verify.sh: ./verify.sh'],
+      [
+        'local',
+        'migrate',
+        'script',
+        'depends_on: [db]\nenv:\n  PGPORT: "${db.outputs._meta.ports.services.db.5432}"\noutputs:\n  - name: rows_before\nsource:\n  files:\n    migrate.sh: ./migrate.sh',
+      ],
+      [
+        'local',
+        'verify',
+        'script',
+        'depends_on: [db, migrate]\nenv:\n  PGPORT: "${db.outputs._meta.ports.services.db.5432}"\n  EXPECTED: "${migrate.outputs.rows_before}"\nsource:\n  files:\n    verify.sh: ./verify.sh',
+      ],
     ],
-    guide:'/concepts/outputs/',
-    needs: 'Install the PostgreSQL client tools and set PGPASSWORD. Run each rehearsal against a fresh database.',
+    guide: '/concepts/outputs/',
+    needs:
+      'Install the PostgreSQL client tools and set PGPASSWORD. Run each rehearsal against a fresh database.',
   },
 ];
 function componentYaml([runner, name, type, body]: Component) {
@@ -103,95 +185,251 @@ runners:
     type: local
     config: {}
 components:
-  ${components.map(componentYaml).join('\n').replaceAll('\n','\n  ')}`;
+  ${components.map(componentYaml).join('\n').replaceAll('\n', '\n  ')}`;
   return { 'ork.yaml': manifest, ...workflowFiles[slug] };
 }
 
-const examples = workflows.map(flow => ({ flow, files: exampleFiles(flow) }));
+const examples = workflows.map((flow) => ({ flow, files: exampleFiles(flow) }));
 ---
+
 <div class="wrap">
   <section class="intro">
     <span class="label">Use cases &nbsp; / &nbsp; Software teams</span>
-    <h1>Stop sharing staging.<br/><em>Start environments on demand.</em></h1>
-    <p class="lead">Give each pull request, demo, agent task or migration rehearsal its own environment. Tear it down when the work is done.</p>
+    <h1>Stop sharing staging.<br /><em>Start environments on demand.</em></h1>
+    <p class="lead">
+      Give each pull request, demo, agent task or migration rehearsal its own environment. Tear it
+      down when the work is done.
+    </p>
   </section>
-  {examples.map(({ flow, files }, i) => (
-    <article id={flow.slug}>
-      <div class="story">
-        <div class="pitch">
-          <span class="label">0{i+1} &nbsp; / &nbsp; {flow.title}</span>
-          <h2>{flow.heading}</h2>
-          <p>{flow.scenario}</p>
-          {flow.slug === 'preview' && (
-            <aside>
-              <strong>GitHub Actions example</strong><br/>
-              The <code>preview</code> label starts an environment. The run summary links to it. Removing the label, closing the PR or merging it triggers teardown.
-            </aside>
-          )}
-          {flow.slug==='agents' && <aside>Run agent code in a dedicated worker with scoped credentials. ork separates environment state and working directories. The worker provides the security boundary.</aside>}
+  {
+    examples.map(({ flow, files }, i) => (
+      <article id={flow.slug}>
+        <div class="story">
+          <div class="pitch">
+            <span class="label">
+              0{i + 1} &nbsp; / &nbsp; {flow.title}
+            </span>
+            <h2>{flow.heading}</h2>
+            <p>{flow.scenario}</p>
+            {flow.slug === 'preview' && (
+              <aside>
+                <strong>GitHub Actions example</strong>
+                <br />
+                The <code>preview</code> label starts an environment. The run summary links to it.
+                Removing the label, closing the PR or merging it triggers teardown.
+              </aside>
+            )}
+            {flow.slug === 'agents' && (
+              <aside>
+                Run agent code in a dedicated worker with scoped credentials. ork separates
+                environment state and working directories. The worker provides the security
+                boundary.
+              </aside>
+            )}
+          </div>
+          <ol>
+            {flow.steps.map(([stage, action], j) => (
+              <li>
+                <h3>{stage}</h3>
+                <p>{action}</p>
+                {/* prettier-ignore */}
+                <code>ork {['up', 'state inspect', 'down'][j]} -e {flow.id}{j === 1 && flow.json ? ' -o json' : ''}</code>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol>
-          {flow.steps.map(([stage,action],j)=>(
-            <li>
-              <h3>{stage}</h3>
-              <p>{action}</p>
-              <code>ork {['up','state inspect','down'][j]} -e {flow.id}{j === 1 && flow.json ? ' -o json' : ''}</code>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <details>
-        <summary>View example files <span>{Object.keys(files).length} files</span></summary>
-        <ExampleEditor id={flow.slug} files={files} />
-        <p class="requirements">{flow.needs}</p>
-        <a href={flow.guide}>{flow.guideLabel ?? 'Related documentation'} ↗</a>
-      </details>
-    </article>
-  ))}
+        <details>
+          <summary>
+            View example files <span>{Object.keys(files).length} files</span>
+          </summary>
+          <ExampleEditor id={flow.slug} files={files} />
+          <p class="requirements">{flow.needs}</p>
+          <a href={flow.guide}>{flow.guideLabel ?? 'Related documentation'} ↗</a>
+        </details>
+      </article>
+    ))
+  }
   <footer>
     <h2>Try it locally.</h2>
     <a class="cta" href="/getting-started/quickstart/">Run your first environment →</a>
   </footer>
 </div>
 <style>
-  h1,h2 { font-family:Georgia,'Times New Roman',serif; font-weight:400; letter-spacing:-.05em; }
-  h1 { font-size:clamp(44px,6.6vw,88px); }
-  h2 { font-size:clamp(36px,4.5vw,62px); }
-  em,details a { color:var(--accent); }
-  .intro { border-bottom:1px solid var(--line); padding:clamp(40px,6vw,86px) 0; }
-  .intro p { margin-bottom:0; max-width:58ch; }
-  article { padding-block:clamp(48px,6vw,84px); border-bottom:1px solid var(--line); }
-  .story { display:grid; grid-template-columns:43% 1fr; gap:10%; }
-  .pitch p { font-size:clamp(17px,1.55vw,20px); margin:22px 0; }
-  aside strong { color:var(--ink); }
-  aside { margin-top:25px; border-left:2px solid var(--accent); padding-left:16px; font-size:15px; color:var(--muted); }
-  ol { list-style:none; margin:0; padding-left:8px; }
-  li { position:relative; padding:0 0 24px 26px; }
-  li:last-child { padding-bottom:0; }
-  li:not(:last-child)::before { content:''; position:absolute; top:14px; bottom:-14px; width:1px; left:0; background:var(--line); }
-  li::after { content:''; position:absolute; top:10px; left:-5px; width:9px; height:9px; border-radius:50%; border:1px solid var(--accent); background:var(--bg); }
-  li:first-child::after { background:var(--accent); }
-  li p { margin:4px 0 10px; }
-  code { display:inline-block; background:var(--case-chip); color:var(--case-chip-text); padding:3px 10px; border-radius:5px; overflow-wrap:anywhere; }
-  li code::before { content:'$ '; color:var(--accent); }
-  details { --inset:clamp(12px,2vw,20px); margin-top:30px; border-radius:10px; background:var(--case-panel); }
-  details[open] { padding:0 var(--inset) var(--inset); }
-  summary { display:flex; gap:18px; align-items:center; cursor:pointer; padding:18px var(--inset); font-weight:600; border-radius:10px; background:var(--case-heading); color:var(--accent); }
-  summary::-webkit-details-marker { display:none; }
-  summary span { color:var(--muted); font:13px var(--mono); }
-  summary::after { content:'+'; color:var(--accent); margin-left:auto; font-size:24px; line-height:1; }
-  summary:is(:hover,:focus-visible), details[open] > summary { background:var(--case-active); }
-  details[open] > summary { margin:0 calc(-1 * var(--inset)) 20px; border-radius:10px 10px 0 0; }
-  details[open]>summary::after { content:'−'; }
-  details>p { margin:4px 0 22px; max-width:78ch; }
-  .requirements { color:var(--muted); font-size:15px; margin-bottom:12px; }
-  footer { padding:60px 0; display:flex; flex-wrap:wrap; align-items:center; gap:28px; justify-content:space-between; }
-  .cta { background:var(--ink); border-radius:40px; }
-  @media(max-width:800px) {
-    .story { grid-template-columns:1fr; gap:28px; }
-    summary span { display:none; }
+  h1,
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -0.05em;
   }
-  @media(max-width:480px) {
-    code { font-size:12px; }
+  h1 {
+    font-size: clamp(44px, 6.6vw, 88px);
+  }
+  h2 {
+    font-size: clamp(36px, 4.5vw, 62px);
+  }
+  em,
+  details a {
+    color: var(--accent);
+  }
+  .intro {
+    border-bottom: 1px solid var(--line);
+    padding: clamp(40px, 6vw, 86px) 0;
+  }
+  .intro p {
+    margin-bottom: 0;
+    max-width: 58ch;
+  }
+  article {
+    padding-block: clamp(48px, 6vw, 84px);
+    border-bottom: 1px solid var(--line);
+  }
+  .story {
+    display: grid;
+    grid-template-columns: 43% 1fr;
+    gap: 10%;
+  }
+  .pitch p {
+    font-size: clamp(17px, 1.55vw, 20px);
+    margin: 22px 0;
+  }
+  aside strong {
+    color: var(--ink);
+  }
+  aside {
+    margin-top: 25px;
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding-left: 8px;
+  }
+  li {
+    position: relative;
+    padding: 0 0 24px 26px;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    bottom: -14px;
+    width: 1px;
+    left: 0;
+    background: var(--line);
+  }
+  li::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+  }
+  li:first-child::after {
+    background: var(--accent);
+  }
+  li p {
+    margin: 4px 0 10px;
+  }
+  code {
+    display: inline-block;
+    background: var(--case-chip);
+    color: var(--case-chip-text);
+    padding: 3px 10px;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+  }
+  li code::before {
+    content: '$ ';
+    color: var(--accent);
+  }
+  details {
+    --inset: clamp(12px, 2vw, 20px);
+    margin-top: 30px;
+    border-radius: 10px;
+    background: var(--case-panel);
+  }
+  details[open] {
+    padding: 0 var(--inset) var(--inset);
+  }
+  summary {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    cursor: pointer;
+    padding: 18px var(--inset);
+    font-weight: 600;
+    border-radius: 10px;
+    background: var(--case-heading);
+    color: var(--accent);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary span {
+    color: var(--muted);
+    font: 13px var(--mono);
+  }
+  summary::after {
+    content: '+';
+    color: var(--accent);
+    margin-left: auto;
+    font-size: 24px;
+    line-height: 1;
+  }
+  summary:is(:hover, :focus-visible),
+  details[open] > summary {
+    background: var(--case-active);
+  }
+  details[open] > summary {
+    margin: 0 calc(-1 * var(--inset)) 20px;
+    border-radius: 10px 10px 0 0;
+  }
+  details[open] > summary::after {
+    content: '−';
+  }
+  details > p {
+    margin: 4px 0 22px;
+    max-width: 78ch;
+  }
+  .requirements {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  footer {
+    padding: 60px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    justify-content: space-between;
+  }
+  .cta {
+    background: var(--ink);
+    border-radius: 40px;
+  }
+  @media (max-width: 800px) {
+    .story {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    summary span {
+      display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    code {
+      font-size: 12px;
+    }
   }
 </style>

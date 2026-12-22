@@ -30,8 +30,14 @@ jobs:
           go-version-file: ${{ env.GO_VERSION_FILE }}
           cache: true
 
+      - name: Check Go formatting
+        run: make go-fmt-check
+
+      - name: Lint Go
+        run: make go-lint
+
       - name: Test
-        run: go test ./...
+        run: make test
 
       - name: Build
         run: |
