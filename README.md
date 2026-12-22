@@ -9,7 +9,9 @@ It reads a manifest, runs components on local or remote runners, captures operat
 
 ork is early and moving quickly. The core lifecycle is in place, but the manifest and adapter contracts should still be treated as alpha.
 
-Current areas of focus:
+See the [roadmap](ROADMAP.md) for upcoming work and longer-term plans.
+
+### Current areas of focus
 
 - state-driven teardown and recovery
 - local and remote runners
@@ -85,10 +87,7 @@ Ork identifies an environment by project and environment ID. Set top-level `name
 
 To read one saved component output in a script, use `ork state inspect -e pr-128 --get gateway.outputs.url`.
 
-Runner files live under `<workdir>/.orkops/<project>/<env-id>/<component>/`. Keep `.orkops/` and local state in `.ork/` out of version control. Releases through `v0.1.0-dev.6` used `ork/` for runner files. Leave those paths in place until teardown finishes.
-
-**Alpha upgrade** — Tear down existing environments with the previous CLI before upgrading. Move `metadata.id` to top-level `name`. Ork now stores state under `.ork/<project>/<env-id>/` and does not migrate older state.
-
+Runner files live under `<workdir>/.orkops/<project>/<env-id>/<component>/`. Keep `.orkops/` and local state in `.ork/` out of version control. 
 `ork environments list` (or `ork env ls`) shows environments in this project. Use `--all` for every project in the configured state backend and `-o json` for scripts. After a successful `down`, ork deletes the environment state bundle and the environment leaves the list. For repeatable CI cleanup, `ork down -e demo --ignore-not-found` succeeds when there is no saved state for that environment.
 
 ## Agent skills

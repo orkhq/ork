@@ -107,4 +107,4 @@ Manual and scheduled teardown use the same rules. Deletion needs a separate chec
 
 Start with named, read-only references on an agent-capable runner. Then add publication, recovery across invocations and finally verified cleanup. A first end-to-end test should use two identities, interrupt the controller after a write, resume without reapplying the producer and verify that an unrelated secret survives teardown. Check controller-side events, state and captured artifacts for a test sentinel.
 
-Open questions include provider-specific version pinning, rotation during reapply, revocation, and how to handle a new environment that reuses a key pending deletion. Coordinate these decisions with the [runner agent roadmap](../project/future-direction.md).
+Open questions include provider-specific version pinning, rotation during reapply, revocation, and how to handle a new environment that reuses a key pending deletion. Coordinate these decisions with the [runner agent roadmap](../../ROADMAP.md#runner-agents).

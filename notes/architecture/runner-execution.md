@@ -42,7 +42,7 @@ while reducing the long-term dependency on manually installed CLIs and avoiding 
 
 Automatic installation must be versioned and verifiable: Ork should select a compatible binary, verify its checksum or provenance, install it into an Ork-owned location without assuming root access, and perform a capability handshake before use. Restricted runners should support preinstallation or a configured artifact mirror.
 
-See [Future direction](../project/future-direction.md) for sequencing, control-plane scope, and open protocol questions.
+See [the runner agent roadmap](../../ROADMAP.md#runner-agents) for sequencing, control-plane scope, and open protocol questions.
 
 ## MVP Position
 

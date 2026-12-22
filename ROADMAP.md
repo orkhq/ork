@@ -1,41 +1,40 @@
-# Future direction
+# ork roadmap
 
-**Proposal.** Today the standalone CLI coordinates lifecycle operations. [The orkd entrypoint](../../cmd/orkd/main.go) is a placeholder. The commands and capabilities below describe a future managed mode. Standalone `ork` remains supported without a service or agent.
+Our first priority is reliable teardown. If a CI job dies halfway through provisioning, the next job should be able to identify what ork created, clean it up safely and explain anything it couldn't remove.
 
-The goal is for an environment to outlive the job or coding agent that created it. A teammate should be able to find it, discover its endpoints, extend its lifetime and tear it down even after the original checkout disappears.
+These are our priorities in rough order. The sequence may change as we learn from people using the alpha. For what's available today, see the [documentation](https://tryork.dev).
 
-## Phase 1 · Lifecycle foundations and adapter coverage
+## Now · Lifecycle reliability
 
-Add a small number of adapters that represent meaningfully different lifecycle shapes. Candidates should be chosen for what they teach the orchestration model, not simply for ecosystem coverage.
+1. **State locking.** Allow one lifecycle operation at a time per project and environment across local and object storage backends. Keep independent environments free to run in parallel.
+2. **Adapter checkpointing.** Record progress around external operations so a retry can distinguish a failed request from one that succeeded before ork could save its outputs. Stop when ownership is uncertain.
+3. **Runner workspace reuse.** Prefer the files used at apply time when the original workspace is intact. If files are missing, recover them from a known source where possible and explain what's needed otherwise.
+4. **CloudFormation recovery.** Record the unique stack ID as early as possible, resume interrupted deletion and report why a stack failed to delete. Allow teardown after the template directory is gone.
 
-Useful categories include:
+Standalone `ork down` will continue to use the manifest to find state, resolve authentication and connect to runners. Reusing the runner workspace reduces dependencies on the original source checkout.
 
-- another infrastructure tool with external or local state;
-- a service deployment tool with update and health semantics;
-- a cloud API workflow with long-running asynchronous operations;
-- a data/bootstrap tool whose teardown is partial or intentionally absent.
+## Next · Adapter coverage and reuse
 
-Each adapter should define:
+| Priority | Goal |
+| --- | --- |
+| Helm | Manage a chart release per environment and remove the right release during teardown. |
+| Kubernetes | Apply raw manifests and track which resources belong to each environment. |
+| OpenTofu | Extend the Terraform integration and verify apply, recovery and destroy with OpenTofu. |
+| Reusable components | Define a group of components once in the repository, expose inputs and outputs, and let callers bind its runners. |
 
-- supported source modes;
-- required runner capabilities and native tools;
-- apply, reapply, and destroy semantics;
-- declared outputs and sensitive-output behavior;
-- operational payload and artifacts required for recovery;
-- minimum compatible tool versions;
-- failure checkpoints and retry expectations.
+Each adapter should document its source formats, runner requirements, minimum tool versions, apply and reapply behaviour, teardown, outputs and handling of sensitive values. It should identify the checkpoints and artifacts needed to retry interrupted operations, including long-running cloud requests and setup tasks with no teardown.
 
-The goal is not to accumulate integrations rapidly. It is to make the adapter contract strong enough that future adapters fit without weakening teardown guarantees.
+## Later · Secrets and managed environments
 
-### Recover without the original checkout
+**Secret providers.** Let teams use their existing stores and resolve secrets on the runner using its own identity where possible. Allow components to explicitly publish generated secrets back to a store. See the [secret provider proposal](notes/design/secret-providers.md).
 
-Today [down](../../internal/orchestration/down.go) still reads the manifest for the project, backend, inputs, runner connections and component environment. Before automating cleanup, define a versioned execution record that can reconstruct those dependencies. Capture enough information before each external side effect to recover a partial apply.
+**[orkd](#orkd-and-environment-lifetimes).** A preview should outlive the CI job that created it and expire even if the cleanup job never runs. The optional daemon would provide durable state, environment discovery, lifecycle coordination and scheduled teardown. After provisioning, authorised users could inspect, extend or tear down an environment without supplying the original manifest.
 
-Record the project, environment ID, creation identity, manifest revision, ordered component checkpoints, adapter versions and payloads, runner targets, cleanup hooks, required artifacts and references to credentials or secrets. Keep credentials out of the record. Use durable references for any source or configuration needed again. Reject unattended cleanup when a required dependency exists only on an ephemeral worker.
+**Runner agents.** Start with remote execution and observations from the machines running the components. Use those observations for health checks, telemetry and drift detection before introducing opt-in reconciliation. See [runner agents](#runner-agents) and [health, telemetry and drift](#health-telemetry-and-drift).
 
-Prove recovery by removing the original checkout, restarting the coordinator and completing teardown from another authorized session. Test interrupted apply and destroy as well as successful runs.
+## orkd and environment lifetimes
 
-## Phase 2 · orkd and environment lifetimes
+**Proposal.** The [orkd entrypoint](cmd/orkd/main.go) is a placeholder. The standalone CLI will continue to work without a daemon or agent.
 
 Run the existing lifecycle engine behind an authenticated API. The CLI and API share planning, checkpointing and teardown behavior. Provide a built-in durable state backend for a basic installation and retain references to configured external backends where appropriate.
 
@@ -43,6 +42,14 @@ Run the existing lifecycle engine behind an authenticated API. The CLI and API s
 - Authorize listing, inspection, extension and mutation by project and environment. Serialize conflicting operations, including scheduled cleanup, across workers and coordinator restarts.
 - Accept a manifest when provisioning. Resolve subsequent listing, inspection, extension and teardown from the registry. A changed definition or new apply may still require a manifest.
 - Make TTL expiry part of the first managed release. A caller disappearing must not leave cleanup dependent on a CI callback.
+
+### Recover without the original checkout
+
+Today [down](internal/orchestration/down.go) still reads the manifest for the project, backend, inputs, runner connections and component environment. For managed environments, orkd must retain the backend configuration and authentication references needed to reach state independently of the original manifest. Define a versioned execution record for the remaining dependencies.
+
+Record the project, environment ID, creation identity, manifest revision, ordered component checkpoints, adapter versions and payloads, runner targets, cleanup hooks, required artifacts and references to credentials or secrets. Keep credentials out of the record. Use durable references for any source or configuration needed again. Reject unattended cleanup when a required dependency exists only on an ephemeral worker.
+
+Prove recovery by removing the original checkout, restarting the coordinator and completing teardown from another authorized session. Test interrupted apply and destroy as well as successful runs.
 
 ### Example managed workflow
 
@@ -67,17 +74,15 @@ Here `-p` addresses an existing project. Standalone project identity continues t
 
 Persist an absolute deadline and creation identity before starting work. Scan for overdue records after restarts. When a deadline arrives, acquire the environment lock and recheck the deadline, identity and current operation. An old timer must never destroy a replacement environment. An accepted extension supersedes pending cleanup. Once teardown starts, reject extensions and report that cleanup is underway.
 
-If apply is still running, coordinate cancellation at a safe checkpoint before teardown. Run ordinary reverse-order cleanup, including [published secret cleanup](../design/secret-providers.md). Keep state and artifacts on failure, retry transient failures with bounded backoff and surface unresolved cleanup to the owner. Never turn expiry into forced state deletion. Keep a history of the outcome after the active bundle is removed.
+If apply is still running, coordinate cancellation at a safe checkpoint before teardown. Run ordinary reverse-order cleanup, including [published secret cleanup](notes/design/secret-providers.md). Keep state and artifacts on failure, retry transient failures with bounded backoff and surface unresolved cleanup to the owner. Never turn expiry into forced state deletion. Keep a history of the outcome after the active bundle is removed.
 
 A useful acceptance test is to terminate the creating CI job, restart orkd, extend one environment and let another expire. Verify that only the expired creation is removed and that an unreachable runner leaves a recoverable record.
 
-## Phase 3 · Runner agents
+## Runner agents
 
 Start with a versioned CLI invoked on demand through the existing transport, including SSH. Both standalone ork and orkd can invoke it. Keep shell execution available for adapters that do not need agent capabilities.
 
 Instead of every adapter assembling native shell commands itself, an adapter can invoke a typed agent command through the runner transport. The agent then performs the operation inside the runner's network, filesystem, and provider-auth context.
-
-Conceptually:
 
 ```text
 control plane or local ork
@@ -88,7 +93,7 @@ control plane or local ork
           -> native tool or provider API
 ```
 
-Examples of agent responsibilities:
+### Agent responsibilities
 
 - inspect runner capabilities and native tool versions;
 - stage or validate component source;
@@ -101,11 +106,11 @@ Examples of agent responsibilities:
 
 ### Secrets on the runner
 
-Use the agent to resolve [secret references and published outputs](../design/secret-providers.md) inside the selected runner’s identity and network context. Start with reads using ambient authentication. Later, allow a producer to publish directly to the user’s store and a consumer on another runner to resolve the saved reference. Negotiate these capabilities before execution. A runner lacking support must fail closed.
+Use the agent to resolve [secret references and published outputs](notes/design/secret-providers.md) inside the selected runner’s identity and network context. Start with reads using ambient authentication. Later, allow a producer to publish directly to the user’s store and a consumer on another runner to resolve the saved reference. Negotiate these capabilities before execution. A runner lacking support must fail closed.
 
 ### Automatic installation
 
-Agent bootstrap should be explicit and auditable even when automatic:
+Automatic installation should leave an audit trail for each step.
 
 1. Detect runner operating system and architecture.
 2. Select a version compatible with the invoking Ork release.
@@ -122,7 +127,7 @@ The current shell-based runner model is operationally simple and exposes real ad
 
 Agents should reduce runner setup and improve typed operations, but they must not erase the runner boundary. Provider SDK calls performed by an agent still use runner-local identity and network access.
 
-## Phase 4 · Health, telemetry and drift
+## Health, telemetry and drift
 
 Start with orkd periodically invoking one-shot agent checks. Collect supported runtime observations automatically and run explicitly configured application probes from the appropriate network. Consolidate results by project, environment, component and runner. Show timestamps and sources so an operator can distinguish a stale observation from a recent failure.
 
@@ -138,7 +143,7 @@ Expose last check time, endpoint discovery, resource usage where available, and 
 
 Consider a persistent agent later for outbound-only networks, streaming telemetry or lower detection latency. Validate the need against the cost of operating a long-lived process.
 
-## Phase 5 · Optional reconciliation
+## Optional reconciliation
 
 Start by reporting drift and the evidence behind it. Let adapters declare which differences they can detect and which repairs are safe to repeat. Require explicit opt-in for automatic changes. Developers may have modified a running environment intentionally.
 
@@ -146,18 +151,25 @@ Before repair, confirm the observation is fresh, the definition and creation sti
 
 Webhooks, broader scheduling, organization policies and a dashboard can build on the same API as the product matures.
 
-## Invariants across all phases
+## Design principles
 
-- Existing tools remain first-class; Ork coordinates rather than replaces them.
+- ork coordinates the tools teams already use.
 - Components execute in their selected runner context.
 - State-backend authentication belongs to the Ork control process.
 - Runner and provider authentication remain scoped to the runner.
-- Persisted state stores operational facts, not reusable credentials.
+- Keep reusable credentials out of persisted state.
 - Every successful apply path must define a credible teardown or explicitly document why it cannot.
-- The control plane, CLI, and agents share lifecycle contracts rather than implementing subtly different behavior.
+- The control plane, CLI and agents share the same lifecycle contracts.
 - Protocol and persisted-state changes require versioning and migration rules.
 
 ## Open design questions
+
+### Components and distribution
+
+- Would a dedicated PostgreSQL adapter make database creation and cleanup substantially safer or easier than a [reusable component](notes/design/reusable-components.md)? We'll [evaluate that first](notes/design/postgres-database.md) before expanding to other stores.
+- How should teams verify and trust remotely distributed components? We'll start with local components and defer remote packages and a registry until that question is settled.
+
+### Runner agent protocol
 
 - One general agent CLI versus a small family of adapter-specific agent CLIs.
 - Whether native tools remain external dependencies or selected agents bundle libraries/SDKs.

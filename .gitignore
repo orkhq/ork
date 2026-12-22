@@ -48,6 +48,7 @@ bin/
 *.md
 !README.md
 !CONTRIBUTING.md
+!/ROADMAP.md
 !SECURITY.md
 !docs/**/*.md
 !docs/**/*.mdx

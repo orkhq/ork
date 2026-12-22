@@ -21,7 +21,9 @@ The implementation remains the final authority when a note drifts. In particular
 
 ## Project direction
 
-- [Future direction](project/future-direction.md) — orkd, TTL cleanup, runner agents, health, drift and optional reconciliation.
+- [Roadmap](../ROADMAP.md) — lifecycle priorities, adapters, orkd, runner agents and open design questions.
+- [Reusable components](design/reusable-components.md) — proposed local packages, input and output boundaries, execution and recovery.
+- [PostgreSQL database component](design/postgres-database.md) — proposed ownership, recovery and criteria for choosing a native adapter over a script.
 - [Secret providers and published outputs](design/secret-providers.md) — proposed runner-side resolution, publication, ownership and teardown.
 - [Open-source readiness](project/open-source-readiness.md) — completed foundations and remaining release work.
 
