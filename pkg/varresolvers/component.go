@@ -28,12 +28,12 @@ func NewComponentResolver() *ComponentResolver {
 
 // Resolve an expression like "component.outputs.db_url"
 func (r *ComponentResolver) Resolve(ctx context.Context, expr string) (string, error) {
-	// Output names may themselves contain dots for reserved namespaces like
-	// "_meta.ports.services.web.80", so only split component.outputs once.
-	parts := strings.SplitN(expr, ".", 3)
-	if len(parts) != 3 || parts[1] != "outputs" {
-		return "", fmt.Errorf("invalid component output reference: %q", expr)
+	if !r.CanResolveExpr(expr) {
+		return "", fmt.Errorf("%q is not a component reference", expr)
 	}
+
+	parts := strings.SplitN(expr, ".", 3)
+	// Safe: CanResolveExpr guarantees three parts.
 	compName, outputName := parts[0], parts[2]
 
 	r.mutex.RLock()
@@ -58,6 +58,14 @@ func (r *ComponentResolver) Resolve(ctx context.Context, expr string) (string, e
 	}
 
 	return "", fmt.Errorf("component %q not yet executed", compName)
+}
+
+// CanResolveExpr reports whether expr has shape of <component>.outputs.<name>
+func (r *ComponentResolver) CanResolveExpr(expr string) bool {
+	// Output names may themselves contain dots for reserved namespaces like
+	// "_meta.ports.services.web.80", so only split component.outputs once.
+	parts := strings.SplitN(expr, ".", 3)
+	return len(parts) == 3 && parts[1] == "outputs"
 }
 
 // RegisterComponentOutput stores freshly produced adapter outputs after apply.

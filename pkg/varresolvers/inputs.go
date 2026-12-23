@@ -32,14 +32,20 @@ func NewInputsResolver(inputs map[string]string, schema map[string]manifestcore.
 }
 
 func (r *InputsResolver) Resolve(ctx context.Context, expr string) (string, error) {
-	parts := strings.Split(expr, ".")
-	if len(parts) != 2 || parts[0] != "inputs" {
-		return "", fmt.Errorf("input variable %q not found", expr)
+	if !r.CanResolveExpr(expr) {
+		return "", fmt.Errorf("%q is not an input reference", expr)
 	}
+	parts := strings.Split(expr, ".")
 
 	if val, ok := r.Inputs[parts[1]]; ok {
 		return val, nil
 	}
 
 	return "", fmt.Errorf("input variable %q not found", expr)
+}
+
+// CanResolveExpr reports whether expr is an inputs.<name> reference.
+func (r *InputsResolver) CanResolveExpr(expr string) bool {
+	parts := strings.Split(expr, ".")
+	return len(parts) == 2 && parts[0] == "inputs"
 }
